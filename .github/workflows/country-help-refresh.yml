@@ -1,0 +1,153 @@
+name: Minplan country-help monthly check
+
+# Monthly: fetches the sources and builds a candidate catalog. Nothing is
+# published here. When the candidate differs from the approved catalog, the
+# workflow opens a pull request with the changes for approval (and an e-mail
+# when SMTP is configured). Merging the pull request is the approval; the
+# publish workflow then publishes it. On any failure the published catalog
+# stays unchanged and an issue (and e-mail) reports it.
+
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: minplan-country-help-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      COUNTRY_HELP_SMTP_HOST: ${{ secrets.COUNTRY_HELP_SMTP_HOST }}
+      COUNTRY_HELP_SMTP_PORT: ${{ secrets.COUNTRY_HELP_SMTP_PORT }}
+      COUNTRY_HELP_SMTP_USER: ${{ secrets.COUNTRY_HELP_SMTP_USER }}
+      COUNTRY_HELP_SMTP_PASSWORD: ${{ secrets.COUNTRY_HELP_SMTP_PASSWORD }}
+      COUNTRY_HELP_SMTP_FROM: ${{ secrets.COUNTRY_HELP_SMTP_FROM }}
+      COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
+      MINPLAN_COUNTRY_HELP_CATALOG_URL: ${{ vars.MINPLAN_COUNTRY_HELP_CATALOG_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the sources and build a candidate
+        id: refresh
+        shell: pwsh
+        run: ./tool/country-help/country-help.ps1 -Mode Refresh -SummaryPath "$env:RUNNER_TEMP/summary.md"
+
+      - name: Ask for approval in a pull request
+        if: steps.refresh.outputs.changed == 'true'
+        shell: pwsh
+        env:
+          REVISION: ${{ steps.refresh.outputs.revision }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $branch = "catalog-candidate/$env:REVISION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c $branch
+          git add country-help/current.json country-help/versions
+          git commit -m "data: candidate country-help revision $env:REVISION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin $branch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $summary = Get-Content "$env:RUNNER_TEMP/summary.md" -Raw
+          $body = @"
+          The monthly check found changes to the country help catalog. Nothing has been published.
+
+          **To approve:** review the changes and merge this pull request; the publish workflow then publishes revision ``$env:REVISION`` and verifies it.
+          **To reject:** close the pull request. The published catalog stays unchanged.
+
+          ## Changes
+
+          $summary
+
+          Run: $env:RUN_URL
+          "@
+          Set-Content -LiteralPath "$env:RUNNER_TEMP/body.md" -Value $body -Encoding utf8
+          $url = gh pr create --base main --head $branch --title "Catalog update $env:REVISION: approval required" --body-file "$env:RUNNER_TEMP/body.md"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output "Approval requested: $url"
+
+          # An older candidate that was never approved is superseded.
+          $open = gh pr list --state open --json number,headRefName | ConvertFrom-Json
+          foreach ($pr in @($open | Where-Object { $_.headRefName -like 'catalog-candidate/*' -and $_.headRefName -ne $branch })) {
+            gh pr close $pr.number --delete-branch --comment "Superseded by $url."
+          }
+
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          if (Test-CountryHelpEmailConfigured) {
+            Send-CountryHelpEmail `
+              -Subject "Minplan country-help catalog: approval required ($env:REVISION)" `
+              -Body "The monthly check found changes. Nothing has been published.`r`n`r`nApprove by merging, or reject by closing:`r`n$url`r`n`r`n$summary"
+          }
+          else {
+            Write-Output 'No e-mail sent: SMTP is not configured. GitHub notifies the repository watchers about the pull request.'
+          }
+
+      # GitHub disables scheduled workflows in a public repository after 60
+      # days without repository activity. Recording each check on main keeps
+      # the schedules alive. The file is a status note, not catalog data, and
+      # changes nothing that is published. It runs after the approval request
+      # and from the current main, so it can never block or alter the pull
+      # request; if main is protected or moved, the check still succeeds and
+      # the daily monitor reports a schedule that stops running.
+      - name: Record the check
+        continue-on-error: true
+        shell: pwsh
+        env:
+          REVISION: ${{ steps.refresh.outputs.revision }}
+          CHANGED: ${{ steps.refresh.outputs.changed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for ($attempt = 1; $attempt -le 2; $attempt++) {
+            git fetch origin main
+            git checkout --force -B record-check origin/main
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $record = [ordered]@{
+              checked_at = [datetime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+              candidate_revision = $env:REVISION
+              changes_found = ($env:CHANGED -eq 'true')
+            }
+            ConvertTo-Json -InputObject $record | Set-Content ./country-help/last-check.json -Encoding utf8
+            git add country-help/last-check.json
+            git commit -m "chore: record the monthly country-help check"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+          }
+          exit 1
+
+      - name: Close an earlier alert for the monthly check
+        shell: pwsh
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          Invoke-CountryHelpNotification `
+            -StatePath ./country-help/notification-state.json `
+            -FailureReason $null `
+            -Source 'monthly check' `
+            -ApprovedJsonAvailable (Get-PublishedJsonAvailability $env:MINPLAN_COUNTRY_HELP_CATALOG_URL) | Out-Null
+
+      - name: Report a failure
+        if: failure()
+        shell: pwsh
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          Invoke-CountryHelpNotification `
+            -StatePath ./country-help/notification-state.json `
+            -FailureReason "The monthly country-help check failed ($env:RUN_URL). The published catalog is unchanged." `
+            -Source 'monthly check' `
+            -ApprovedJsonAvailable (Get-PublishedJsonAvailability $env:MINPLAN_COUNTRY_HELP_CATALOG_URL) | Out-Null

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "description": "Helplines and emergency numbers verified by reading the official or the service's own page (Minplan's decision of 8 December 2026: Japan, Germany, Faroe Islands and Greenland need verified lines for adults and for children/young people where sources exist). The pipeline adds these records to the approved catalog; it never replaces or removes a record agreed by the two automatic sources, and it skips a verified record whose number the country already has. Re-check each record before its next_review date.",
+  "verified_on": "2026-12-08",
+  "next_review": "2027-06-08",
+  "countries": {
+    "JP": {
+      "country_name": "Japan",
+      "emergency_numbers": [],
+      "helplines": [
+        {
+          "record_id": "verified-JP-inochi-sos",
+          "full_name": "#いのちSOS",
+          "phone": "0120-061-338",
+          "website": "https://www.lifelink.or.jp/inochisos/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "24時間 365日",
+          "free": true,
+          "source_url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+        },
+        {
+          "record_id": "verified-JP-yorisoi-hotline",
+          "full_name": "よりそいホットライン",
+          "phone": "0120-279-338",
+          "website": "http://www.since2011.net/yorisoi/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "24時間対応",
+          "free": true,
+          "source_url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+        },
+        {
+          "record_id": "verified-JP-inochi-no-denwa",
+          "full_name": "いのちの電話",
+          "phone": "0120-783-556",
+          "website": "https://inochinodenwa.org/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "毎日16時から21時まで（毎月10日は午前8時から翌日午前8時まで）",
+          "free": true,
+          "source_url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+        },
+        {
+          "record_id": "verified-JP-kodomo-sos",
+          "full_name": "24時間子供SOSダイヤル",
+          "phone": "0120-0-78310",
+          "website": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm",
+          "audience": "children_young_people",
+          "service_type": "children",
+          "hours": "24時間対応",
+          "free": true,
+          "source_url": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm",
+          "control_source_url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html",
+          "note": "The MHLW page shows 0120-0-78310 but its tel: link points to 0120-99-7777 (ChildLine); the MEXT tel: link confirms 0120-078-310."
+        },
+        {
+          "record_id": "verified-JP-childline",
+          "full_name": "チャイルドライン",
+          "phone": "0120-99-7777",
+          "website": "https://childline.or.jp/index.html",
+          "audience": "children_young_people",
+          "service_type": "children",
+          "hours": "毎日16時から21時（12月29日～1月3日は休止）",
+          "free": true,
+          "source_url": "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+        }
+      ]
+    },
+    "DE": {
+      "country_name": "Germany",
+      "emergency_numbers": [],
+      "helplines": [
+        {
+          "record_id": "verified-DE-telefonseelsorge",
+          "full_name": "TelefonSeelsorge",
+          "phone": "0800 111 0 111",
+          "website": "https://www.telefonseelsorge.de/",
+          "chat_address": "https://www.telefonseelsorge.de/chat/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "rund um die Uhr, auch an Sonn- und Feiertagen",
+          "free": true,
+          "source_url": "https://www.telefonseelsorge.de/telefon/",
+          "note": "Also 0800 111 0 222 and 116 123 (same service)."
+        },
+        {
+          "record_id": "verified-DE-nummer-gegen-kummer",
+          "full_name": "Nummer gegen Kummer – Kinder- und Jugendtelefon",
+          "phone": "116 111",
+          "website": "https://www.nummergegenkummer.de/",
+          "chat_address": "https://www.nummergegenkummer.de/onlineberatung/",
+          "audience": "children_young_people",
+          "service_type": "children",
+          "hours": "Montag bis Samstag 14–20 Uhr",
+          "free": true,
+          "source_url": "https://www.nummergegenkummer.de/"
+        }
+      ]
+    },
+    "FO": {
+      "country_name": "Faroe Islands",
+      "emergency_numbers": [
+        {
+          "record_id": "verified-FO-112",
+          "full_name": "Alarm",
+          "phone": "112",
+          "audience": "all",
+          "service_type": "emergency",
+          "source_url": "https://www.politi.fo/"
+        }
+      ],
+      "helplines": [
+        {
+          "record_id": "verified-FO-tu-og-eg",
+          "full_name": "Tú & Eg Ráðgevingin",
+          "phone": "116 111",
+          "website": "https://116111.org/",
+          "audience": "children_young_people",
+          "service_type": "children",
+          "free": true,
+          "source_url": "https://barnabati.fo/",
+          "control_source_url": "https://116111.org/",
+          "note": "Hours not stated on the sources."
+        }
+      ]
+    },
+    "GL": {
+      "country_name": "Greenland",
+      "emergency_numbers": [],
+      "helplines": [
+        {
+          "record_id": "verified-GL-tusaannga",
+          "full_name": "Tusaannga",
+          "phone": "80 11 80",
+          "website": "https://tusaannga.gl/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "ulloq unnuarlu (day and night)",
+          "sms": "1899",
+          "source_url": "https://paarisa.gl/",
+          "control_source_url": "https://mio.gl/",
+          "note": "Confirmed by Paarisa (Greenland public health) and MIO; Tusaannga's own site returned 403. Children and young people can reach an adult advisor free (MIO)."
+        }
+      ]
+    }
+  },
+  "not_found": [
+    "FO: no adult crisis line could be verified (livsvon.fo does not resolve, sinnisbati.fo has a certificate error, Landslæknin lists none).",
+    "GL: the general emergency number is not stated on politi.gl (it shows the Nuuk police number 701448 as Alarm); no emergency number is published until verified.",
+    "GL: no separate children's helpline (116 111) found; Tusaannga also serves children and young people (MIO)."
+  ]
+}

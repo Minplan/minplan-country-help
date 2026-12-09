@@ -1,0 +1,1770 @@
+{
+    "schema_version":  1,
+    "revision":  "20261208T214641Z-24740337aa1e",
+    "generated_at":  "2026-12-08T21:46:41Z",
+    "sources":  {
+                    "hotline_helper":  "https://agus-pleso.github.io/Hotline_Helper/api/v1/index.json",
+                    "emergency_and_helplines_api":  "https://raw.githubusercontent.com/fernando-195/emergency-and-helplines-api/main/data/all.json",
+                    "verified_records":  "country-help/verified-records.json (official pages, verified 2026-12-08; source_url per record)"
+                },
+    "licenses":  {
+                     "hotline_helper_data":  {
+                                                 "license":  "CC0-1.0",
+                                                 "license_url":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                                                 "attribution":  "Hotline Helper, https://github.com/agus-pleso/Hotline_Helper"
+                                             },
+                     "emergency_and_helplines_api_data":  {
+                                                              "license":  "CC-BY-SA-4.0",
+                                                              "license_url":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                                                              "attribution":  "Emergency and Helplines API by Fernando-195, data derived from Wikipedia; https://github.com/fernando-195/emergency-and-helplines-api"
+                                                          }
+                 },
+    "countries":  {
+                      "AR":  {
+                                 "country_code":  "AR",
+                                 "country_name":  "Argentina",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-AR-911",
+                                                               "full_name":  "Servicios de Emergencia",
+                                                               "phone":  "911",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.argentina.gob.ar/salud/mental-y-adicciones/suicidio",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "AT":  {
+                                 "country_code":  "AT",
+                                 "country_name":  "Austria",
+                                 "emergency_numbers":  [
+
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-AT-at-142-telefonseelsorge",
+                                                       "full_name":  "TelefonSeelsorge — Notruf 142",
+                                                       "phone":  "142",
+                                                       "email":  null,
+                                                       "website":  "https://www.telefonseelsorge.at/",
+                                                       "chat_address":  "https://onlineberatung-telefonseelsorge.at/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.gesundheit.gv.at/leben/suizidpraevention/anlaufstellen/notrufnummern.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "AU":  {
+                                 "country_code":  "AU",
+                                 "country_name":  "Australia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-AU-000",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "000",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.healthdirect.gov.au/mental-health-helplines",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-AU-au-lifeline",
+                                                       "full_name":  "Lifeline Australia",
+                                                       "phone":  "13 11 14",
+                                                       "email":  null,
+                                                       "website":  "https://www.lifeline.org.au/",
+                                                       "chat_address":  "https://www.lifeline.org.au/crisis-chat/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.healthdirect.gov.au/mental-health-helplines",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "BE":  {
+                                 "country_code":  "BE",
+                                 "country_name":  "Belgium",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-BE-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://be.brussels/en/assistance-social-health/assistance-individuals-and-families/psychological-help",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-BE-be-tele-accueil",
+                                                       "full_name":  "Télé-Accueil",
+                                                       "phone":  "107",
+                                                       "email":  null,
+                                                       "website":  "https://www.tele-accueil-bruxelles.be/",
+                                                       "chat_address":  "https://www.tele-accueil-bruxelles.be/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://be.brussels/en/assistance-social-health/assistance-individuals-and-families/psychological-help",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "BR":  {
+                                 "country_code":  "BR",
+                                 "country_name":  "Brazil",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-BR-192",
+                                                               "full_name":  "Ambulance (SAMU)",
+                                                               "phone":  "192",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-BR-br-188-cvv",
+                                                       "full_name":  "CVV — Centro de Valorização da Vida",
+                                                       "phone":  "188",
+                                                       "email":  "atendimento@cvv.org.br",
+                                                       "website":  "https://cvv.org.br/",
+                                                       "chat_address":  "https://cvv.org.br/chat/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "CA":  {
+                                 "country_code":  "CA",
+                                 "country_name":  "Canada",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-CA-911",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "911",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-CA-ca-988",
+                                                       "full_name":  "9-8-8 Suicide Crisis Helpline",
+                                                       "phone":  "988",
+                                                       "email":  null,
+                                                       "website":  "https://988.ca/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "CH":  {
+                                 "country_code":  "CH",
+                                 "country_name":  "Switzerland",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-CH-144",
+                                                               "full_name":  "Ambulance",
+                                                               "phone":  "144",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.bag.admin.ch/en/action-plan-on-suicide-prevention",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-CH-ch-143-die-dargebotene-hand",
+                                                       "full_name":  "Die Dargebotene Hand 143",
+                                                       "phone":  "143",
+                                                       "email":  null,
+                                                       "website":  "https://www.143.ch/",
+                                                       "chat_address":  "https://www.143.ch/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.bag.admin.ch/en/action-plan-on-suicide-prevention",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "CN":  {
+                                 "country_code":  "CN",
+                                 "country_name":  "China",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-CN-120",
+                                                               "full_name":  "Ambulance",
+                                                               "phone":  "120",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://english.www.gov.cn/news/202412/26/content_WS676c9202c6d0868f4e8ee46c.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "CY":  {
+                                 "country_code":  "CY",
+                                 "country_name":  "Cyprus",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-CY-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.gov.cy/moh/en/about/mental-health-services/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "CZ":  {
+                                 "country_code":  "CZ",
+                                 "country_name":  "Czechia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-CZ-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.72h.gov.cz/en/important-contacts",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "DE":  {
+                                 "country_code":  "DE",
+                                 "country_name":  "Germany",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-DE-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.bundesgesundheitsministerium.de/themen/praevention/suizidpraevention.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "verified-DE-telefonseelsorge",
+                                                       "full_name":  "TelefonSeelsorge",
+                                                       "phone":  "0800 111 0 111",
+                                                       "website":  "https://www.telefonseelsorge.de/",
+                                                       "chat_address":  "https://www.telefonseelsorge.de/chat/",
+                                                       "audience":  "all",
+                                                       "service_type":  "crisis",
+                                                       "hours":  "rund um die Uhr, auch an Sonn- und Feiertagen",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.telefonseelsorge.de/telefon/",
+                                                       "note":  "Also 0800 111 0 222 and 116 123 (same service)."
+                                                   },
+                                                   {
+                                                       "record_id":  "verified-DE-nummer-gegen-kummer",
+                                                       "full_name":  "Nummer gegen Kummer – Kinder- und Jugendtelefon",
+                                                       "phone":  "116 111",
+                                                       "website":  "https://www.nummergegenkummer.de/",
+                                                       "chat_address":  "https://www.nummergegenkummer.de/onlineberatung/",
+                                                       "audience":  "children_young_people",
+                                                       "service_type":  "children",
+                                                       "hours":  "Montag bis Samstag 14–20 Uhr",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.nummergegenkummer.de/"
+                                                   }
+                                               ]
+                             },
+                      "DK":  {
+                                 "country_code":  "DK",
+                                 "country_name":  "Denmark",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-DK-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.sst.dk/en-af-os/akut-hjaelp",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-DK-dk-livslinien",
+                                                       "full_name":  "Livslinien",
+                                                       "phone":  "70 201 201",
+                                                       "email":  null,
+                                                       "website":  "https://www.livslinien.dk/",
+                                                       "chat_address":  "https://www.livslinien.dk/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.sst.dk/en-af-os/akut-hjaelp",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "EE":  {
+                                 "country_code":  "EE",
+                                 "country_name":  "Estonia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-EE-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://kriis.ee/en/covid-sickness-health-vaccinations/coronavirus-and-preventing-its-spread/mental-health",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-EE-ee-116-123-hingehoiu",
+                                                       "full_name":  "Hingehoiu telefon",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://www.hingehoid.ee/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://kriis.ee/en/covid-sickness-health-vaccinations/coronavirus-and-preventing-its-spread/mental-health",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "ES":  {
+                                 "country_code":  "ES",
+                                 "country_name":  "Spain",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-ES-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.sanidad.gob.es/linea024/home.htm",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-ES-es-024",
+                                                       "full_name":  "024 — Línea de atención a la conducta suicida",
+                                                       "phone":  "024",
+                                                       "email":  null,
+                                                       "website":  "https://www.sanidad.gob.es/linea024/home.htm",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.sanidad.gob.es/linea024/home.htm",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "FI":  {
+                                 "country_code":  "FI",
+                                 "country_name":  "Finland",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-FI-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.suomi.fi/services/phoneservice/mieli-crisis-helpline-09-2525-0116-mieli-mental-health-finland/3400a18e-dd54-4dfb-9bc5-654b7c0a8051",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-FI-fi-mieli-kriisipuhelin",
+                                                       "full_name":  "MIELI Kriisipuhelin",
+                                                       "phone":  "09 2525 0111",
+                                                       "email":  null,
+                                                       "website":  "https://mieli.fi/en/support-and-help/crisis-helpline/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.suomi.fi/services/phoneservice/mieli-crisis-helpline-09-2525-0116-mieli-mental-health-finland/3400a18e-dd54-4dfb-9bc5-654b7c0a8051",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "FO":  {
+                                 "country_code":  "FO",
+                                 "country_name":  "Faroe Islands",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "verified-FO-112",
+                                                               "full_name":  "Alarm",
+                                                               "phone":  "112",
+                                                               "audience":  "all",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.politi.fo/"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "verified-FO-tu-og-eg",
+                                                       "full_name":  "Tú \u0026 Eg Ráðgevingin",
+                                                       "phone":  "116 111",
+                                                       "website":  "https://116111.org/",
+                                                       "audience":  "children_young_people",
+                                                       "service_type":  "children",
+                                                       "free":  true,
+                                                       "source_url":  "https://barnabati.fo/",
+                                                       "control_source_url":  "https://116111.org/",
+                                                       "note":  "Hours not stated on the sources."
+                                                   }
+                                               ]
+                             },
+                      "FR":  {
+                                 "country_code":  "FR",
+                                 "country_name":  "France",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-FR-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://3114.fr/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-FR-fr-3114",
+                                                       "full_name":  "3114 — Numéro national de prévention du suicide",
+                                                       "phone":  "3114",
+                                                       "email":  null,
+                                                       "website":  "https://3114.fr/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://3114.fr/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "GB":  {
+                                 "country_code":  "GB",
+                                 "country_name":  "United Kingdom",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-GB-999",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "999",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/where-to-get-urgent-help-for-mental-health/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-GB-gb-samaritans",
+                                                       "full_name":  "Samaritans",
+                                                       "phone":  "116 123",
+                                                       "email":  "jo@samaritans.org",
+                                                       "website":  "https://www.samaritans.org/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/where-to-get-urgent-help-for-mental-health/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "GL":  {
+                                 "country_code":  "GL",
+                                 "country_name":  "Greenland",
+                                 "emergency_numbers":  [
+
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "verified-GL-tusaannga",
+                                                       "full_name":  "Tusaannga",
+                                                       "phone":  "80 11 80",
+                                                       "website":  "https://tusaannga.gl/",
+                                                       "audience":  "all",
+                                                       "service_type":  "crisis",
+                                                       "hours":  "ulloq unnuarlu (day and night)",
+                                                       "sms":  "1899",
+                                                       "source_url":  "https://paarisa.gl/",
+                                                       "control_source_url":  "https://mio.gl/",
+                                                       "note":  "Confirmed by Paarisa (Greenland public health) and MIO; Tusaannga\u0027s own site returned 403. Children and young people can reach an adult advisor free (MIO)."
+                                                   }
+                                               ]
+                             },
+                      "GR":  {
+                                 "country_code":  "GR",
+                                 "country_name":  "Greece",
+                                 "emergency_numbers":  [
+
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-GR-gr-1018-klimaka",
+                                                       "full_name":  "Γραμμή Παρέμβασης για την Αυτοκτονία 1018",
+                                                       "phone":  "1018",
+                                                       "email":  null,
+                                                       "website":  "https://www.klimaka.org.gr/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.moh.gov.gr/articles/health/domes-kai-draseis-gia-thn-ygeia/c312-psyxikh-ygeia/thlefwnikes-grammes-yposthrikshs/9759-10306-thlefwnikh-grammh-gia-psyxokoinwnikh-yposthriksh-gia-toy-genikoy-plhthysmoy-kata-th-diarkeia-ths-pandhmias",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "HK":  {
+                                 "country_code":  "HK",
+                                 "country_name":  "Hong Kong",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-HK-999",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "999",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.chp.gov.hk/en/features/48085.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-HK-hk-samaritan-befrienders",
+                                                       "full_name":  "香港撒瑪利亞防止自殺會 (The Samaritan Befrienders Hong Kong)",
+                                                       "phone":  "2389 2222",
+                                                       "email":  null,
+                                                       "website":  "https://www.sbhk.org.hk/",
+                                                       "chat_address":  "https://chatpoint.org.hk/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.chp.gov.hk/en/features/48085.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "HR":  {
+                                 "country_code":  "HR",
+                                 "country_name":  "Croatia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-HR-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.hzjz.hr/sluzba-za-mentalno-zdravlje/informiranje-i-savjetovanje-o-uslugama-i-resursima-u-mentalnom-zdravlju/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "HU":  {
+                                 "country_code":  "HU",
+                                 "country_name":  "Hungary",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-HU-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/lelkisegely-szolgalatok.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-HU-hu-116-123-lesz",
+                                                       "full_name":  "Magyar Lelki Elsősegély Telefonszolgálatok Szövetsége (LESZ)",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://sos116-123.hu/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/lelkisegely-szolgalatok.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "ID":  {
+                                 "country_code":  "ID",
+                                 "country_name":  "Indonesia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-ID-112",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-ID-id-healing119",
+                                                       "full_name":  "Healing119.id (formerly SEJIWA / Sehat Jiwa)",
+                                                       "phone":  "119",
+                                                       "email":  null,
+                                                       "website":  "https://www.healing119.id/",
+                                                       "chat_address":  "https://www.healing119.id/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "IE":  {
+                                 "country_code":  "IE",
+                                 "country_name":  "Ireland",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-IE-112",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www2.hse.ie/mental-health/services-support/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-IE-ie-samaritans",
+                                                       "full_name":  "Samaritans Ireland",
+                                                       "phone":  "116 123",
+                                                       "email":  "jo@samaritans.ie",
+                                                       "website":  "https://www.samaritans.org/ireland",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www2.hse.ie/mental-health/services-support/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "IS":  {
+                                 "country_code":  "IS",
+                                 "country_name":  "Iceland",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-IS-112",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.112.is/en/resources/heilsuvera",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-IS-is-1717-red-cross",
+                                                       "full_name":  "Hjálparsími Rauða krossins 1717",
+                                                       "phone":  "1717",
+                                                       "email":  null,
+                                                       "website":  "https://1717.is/",
+                                                       "chat_address":  "https://1717.is/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.112.is/en/resources/heilsuvera",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "IT":  {
+                                 "country_code":  "IT",
+                                 "country_name":  "Italy",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-IT-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.salute.gov.it/portale/saluteMentale/dettaglioContenutiSaluteMentale.jsp?id=5538",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "JP":  {
+                                 "country_code":  "JP",
+                                 "country_name":  "Japan",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-JP-119",
+                                                               "full_name":  "Fire / Ambulance",
+                                                               "phone":  "119",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/index.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "verified-JP-inochi-sos",
+                                                       "full_name":  "#いのちSOS",
+                                                       "phone":  "0120-061-338",
+                                                       "website":  "https://www.lifelink.or.jp/inochisos/",
+                                                       "audience":  "all",
+                                                       "service_type":  "crisis",
+                                                       "hours":  "24時間 365日",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+                                                   },
+                                                   {
+                                                       "record_id":  "verified-JP-yorisoi-hotline",
+                                                       "full_name":  "よりそいホットライン",
+                                                       "phone":  "0120-279-338",
+                                                       "website":  "http://www.since2011.net/yorisoi/",
+                                                       "audience":  "all",
+                                                       "service_type":  "crisis",
+                                                       "hours":  "24時間対応",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+                                                   },
+                                                   {
+                                                       "record_id":  "verified-JP-inochi-no-denwa",
+                                                       "full_name":  "いのちの電話",
+                                                       "phone":  "0120-783-556",
+                                                       "website":  "https://inochinodenwa.org/",
+                                                       "audience":  "all",
+                                                       "service_type":  "crisis",
+                                                       "hours":  "毎日16時から21時まで（毎月10日は午前8時から翌日午前8時まで）",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+                                                   },
+                                                   {
+                                                       "record_id":  "verified-JP-kodomo-sos",
+                                                       "full_name":  "24時間子供SOSダイヤル",
+                                                       "phone":  "0120-0-78310",
+                                                       "website":  "https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm",
+                                                       "audience":  "children_young_people",
+                                                       "service_type":  "children",
+                                                       "hours":  "24時間対応",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm",
+                                                       "control_source_url":  "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html",
+                                                       "note":  "The MHLW page shows 0120-0-78310 but its tel: link points to 0120-99-7777 (ChildLine); the MEXT tel: link confirms 0120-078-310."
+                                                   },
+                                                   {
+                                                       "record_id":  "verified-JP-childline",
+                                                       "full_name":  "チャイルドライン",
+                                                       "phone":  "0120-99-7777",
+                                                       "website":  "https://childline.or.jp/index.html",
+                                                       "audience":  "children_young_people",
+                                                       "service_type":  "children",
+                                                       "hours":  "毎日16時から21時（12月29日～1月3日は休止）",
+                                                       "free":  true,
+                                                       "source_url":  "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+                                                   }
+                                               ]
+                             },
+                      "KR":  {
+                                 "country_code":  "KR",
+                                 "country_name":  "Korea, Republic of",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-KR-119",
+                                                               "full_name":  "Fire / Ambulance",
+                                                               "phone":  "119",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.mohw.go.kr/menu.es?mid=a10712010100",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "LT":  {
+                                 "country_code":  "LT",
+                                 "country_name":  "Lithuania",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-LT-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://pagalbasau.lt/pagalbos-linijos/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-LT-lt-vilties-linija",
+                                                       "full_name":  "Vilties linija",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://www.viltieslinija.lt/",
+                                                       "chat_address":  "https://www.viltieslinija.lt/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://pagalbasau.lt/pagalbos-linijos/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "LU":  {
+                                 "country_code":  "LU",
+                                 "country_name":  "Luxembourg",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-LU-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://santesecu.public.lu/fr/sujets/maladies-soins/sante-mentale/prevention-suicide.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-LU-lu-sos-detresse",
+                                                       "full_name":  "SOS Détresse — Hëllef iwwer Telefon",
+                                                       "phone":  "45 45 45",
+                                                       "email":  null,
+                                                       "website":  "https://www.454545.lu/",
+                                                       "chat_address":  "https://454545.lu/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://santesecu.public.lu/fr/sujets/maladies-soins/sante-mentale/prevention-suicide.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "LV":  {
+                                 "country_code":  "LV",
+                                 "country_name":  "Latvia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-LV-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.vmnvd.gov.lv/en/toll-free-unified-crisis-line-116123",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-LV-lv-116-123-nvd",
+                                                       "full_name":  "Vienota bezmaksas krīžu līnija 116 123",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://www.vmnvd.gov.lv/lv/116123",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.vmnvd.gov.lv/en/toll-free-unified-crisis-line-116123",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "MO":  {
+                                 "country_code":  "MO",
+                                 "country_name":  "Macao",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-MO-999",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "999",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.gov.mo/zh-hant/news/1197670/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             },
+                      "MT":  {
+                                 "country_code":  "MT",
+                                 "country_name":  "Malta",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-MT-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://health.gov.mt/mental-health-helpline1579/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-MT-mt-179-supportline",
+                                                       "full_name":  "Supportline 179",
+                                                       "phone":  "179",
+                                                       "email":  null,
+                                                       "website":  "https://fsws.gov.mt/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://health.gov.mt/mental-health-helpline1579/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "MX":  {
+                                 "country_code":  "MX",
+                                 "country_name":  "Mexico",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-MX-911",
+                                                               "full_name":  "Servicios de Emergencia",
+                                                               "phone":  "911",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.gob.mx/salud/conadic/acciones-y-programas/linea-de-la-vida",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-MX-mx-saptel",
+                                                       "full_name":  "SAPTEL",
+                                                       "phone":  "55 5259-8121",
+                                                       "email":  null,
+                                                       "website":  "http://www.saptel.org.mx/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.gob.mx/salud/conadic/acciones-y-programas/linea-de-la-vida",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "MY":  {
+                                 "country_code":  "MY",
+                                 "country_name":  "Malaysia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-MY-999",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "999",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-MY-my-talian-heal-15555",
+                                                       "full_name":  "Talian HEAL 15555",
+                                                       "phone":  "15555",
+                                                       "email":  null,
+                                                       "website":  "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "NL":  {
+                                 "country_code":  "NL",
+                                 "country_name":  "Netherlands",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-NL-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.rijksoverheid.nl/onderwerpen/suicidepreventie",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-NL-nl-113",
+                                                       "full_name":  "113 Zelfmoordpreventie",
+                                                       "phone":  "113",
+                                                       "email":  null,
+                                                       "website":  "https://www.113.nl/",
+                                                       "chat_address":  "https://www.113.nl/ik-denk-aan-zelfmoord/online-en-anoniem-met-iemand-praten",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.rijksoverheid.nl/onderwerpen/suicidepreventie",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "NO":  {
+                                 "country_code":  "NO",
+                                 "country_name":  "Norway",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-NO-113",
+                                                               "full_name":  "Medical Emergency",
+                                                               "phone":  "113",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-NO-no-mental-helse",
+                                                       "full_name":  "Mental Helse Hjelpetelefonen",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://mentalhelse.no/",
+                                                       "chat_address":  "https://mentalhelse.no/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "NZ":  {
+                                 "country_code":  "NZ",
+                                 "country_name":  "New Zealand",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-NZ-111",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "111",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.tewhatuora.govt.nz/health-services-and-programmes/mental-health",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-NZ-nz-1737",
+                                                       "full_name":  "1737 — Need to Talk?",
+                                                       "phone":  "1737",
+                                                       "email":  null,
+                                                       "website":  "https://1737.org.nz/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.tewhatuora.govt.nz/health-services-and-programmes/mental-health",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "PH":  {
+                                 "country_code":  "PH",
+                                 "country_name":  "Philippines",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-PH-911",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "911",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://doh.gov.ph/NCMH-Crisis-Hotline",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-PH-ph-ncmh-1553",
+                                                       "full_name":  "NCMH Crisis Hotline 1553",
+                                                       "phone":  "1553",
+                                                       "email":  null,
+                                                       "website":  "https://doh.gov.ph/NCMH-Crisis-Hotline",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://doh.gov.ph/NCMH-Crisis-Hotline",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "PL":  {
+                                 "country_code":  "PL",
+                                 "country_name":  "Poland",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-PL-999",
+                                                               "full_name":  "Ambulance",
+                                                               "phone":  "999",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.gov.pl/web/zdrowie/gdzie-uzyskac-pomoc-psychologiczna-i-psychiatryczna",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-PL-pl-116-123-poradnia",
+                                                       "full_name":  "Ogólnopolska Poradnia Telefoniczna dla Osób w Kryzysie Emocjonalnym",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://116sos.pl/",
+                                                       "chat_address":  "https://116sos.pl/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.gov.pl/web/zdrowie/gdzie-uzyskac-pomoc-psychologiczna-i-psychiatryczna",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "PT":  {
+                                 "country_code":  "PT",
+                                 "country_name":  "Portugal",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-PT-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-PT-pt-1411-linha-prevencao-suicidio",
+                                                       "full_name":  "Linha Nacional de Prevenção do Suicídio — 1411",
+                                                       "phone":  "1411",
+                                                       "email":  null,
+                                                       "website":  "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "SE":  {
+                                 "country_code":  "SE",
+                                 "country_name":  "Sweden",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-SE-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.folkhalsomyndigheten.se/the-public-health-agency-of-sweden/living-conditions-and-lifestyle/mental-health/suicide-prevention/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-SE-se-mind-sjalvmordslinjen",
+                                                       "full_name":  "Mind Självmordslinjen",
+                                                       "phone":  "90101",
+                                                       "email":  "sjalvmordslinjen@mind.se",
+                                                       "website":  "https://mind.se/",
+                                                       "chat_address":  "https://mind.se/sjalvmordslinjen/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.folkhalsomyndigheten.se/the-public-health-agency-of-sweden/living-conditions-and-lifestyle/mental-health/suicide-prevention/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "SG":  {
+                                 "country_code":  "SG",
+                                 "country_name":  "Singapore",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-SG-995",
+                                                               "full_name":  "Ambulance / Fire",
+                                                               "phone":  "995",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.moh.gov.sg/newsroom/national-mindline-1771-to-provide--round-the-clock-support-for-mental-health/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-SG-sg-sos-1767",
+                                                       "full_name":  "Samaritans of Singapore (SOS) 24-hour Hotline",
+                                                       "phone":  "1767",
+                                                       "email":  null,
+                                                       "website":  "https://www.sos.org.sg/",
+                                                       "chat_address":  "https://www.sos.org.sg/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "SI":  {
+                                 "country_code":  "SI",
+                                 "country_name":  "Slovenia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-SI-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://nijz.si/zivljenjski-slog/dusevno-zdravje/pomoc-v-dusevni-stiski/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-SI-si-samarijan-sopotnik",
+                                                       "full_name":  "Zaupna telefona Samarijan in Sopotnik",
+                                                       "phone":  "116 123",
+                                                       "email":  null,
+                                                       "website":  "https://www.telefon-samarijan.si/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://nijz.si/zivljenjski-slog/dusevno-zdravje/pomoc-v-dusevni-stiski/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "SK":  {
+                                 "country_code":  "SK",
+                                 "country_name":  "Slovakia",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-SK-112",
+                                                               "full_name":  "European Emergency Number",
+                                                               "phone":  "112",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.nlpdz.sk/sk/kontakty-podpory/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-SK-sk-nezabudka",
+                                                       "full_name":  "Linka dôvery Nezábudka",
+                                                       "phone":  "0800 800 566",
+                                                       "email":  null,
+                                                       "website":  "https://www.linkanezabudka.sk/",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.nlpdz.sk/sk/kontakty-podpory/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "TH":  {
+                                 "country_code":  "TH",
+                                 "country_name":  "Thailand",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-TH-1669",
+                                                               "full_name":  "Ambulance",
+                                                               "phone":  "1669",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.dmh.go.th/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-TH-th-1323-mental-health",
+                                                       "full_name":  "สายด่วนสุขภาพจิต 1323 (Mental Health Hotline 1323)",
+                                                       "phone":  "1323",
+                                                       "email":  null,
+                                                       "website":  "https://www.dmh.go.th/",
+                                                       "chat_address":  "https://1323alltime.camri.go.th/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.dmh.go.th/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "TW":  {
+                                 "country_code":  "TW",
+                                 "country_name":  "Taiwan",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-TW-119",
+                                                               "full_name":  "Fire / Ambulance",
+                                                               "phone":  "119",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-TW-tw-1925-anxin",
+                                                       "full_name":  "安心專線 1925 (Anxin Line — Peace of Mind)",
+                                                       "phone":  "1925",
+                                                       "email":  null,
+                                                       "website":  "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+                                                       "chat_address":  null,
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "US":  {
+                                 "country_code":  "US",
+                                 "country_name":  "United States",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-US-911",
+                                                               "full_name":  "Emergency Services",
+                                                               "phone":  "911",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "https://www.samhsa.gov/find-help/988",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+                                                   {
+                                                       "record_id":  "helpline-US-us-988",
+                                                       "full_name":  "988 Suicide and Crisis Lifeline",
+                                                       "phone":  "988",
+                                                       "email":  null,
+                                                       "website":  "https://988lifeline.org/",
+                                                       "chat_address":  "https://988lifeline.org/chat/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.samhsa.gov/find-help/988",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   },
+                                                   {
+                                                       "record_id":  "helpline-US-us-veterans-crisis-line",
+                                                       "full_name":  "Veterans Crisis Line",
+                                                       "phone":  "988",
+                                                       "email":  null,
+                                                       "website":  "https://www.veteranscrisisline.net/",
+                                                       "chat_address":  "https://www.veteranscrisisline.net/get-help-now/chat/",
+                                                       "address":  null,
+                                                       "service_type":  "crisis",
+                                                       "source_url":  "https://www.veteranscrisisline.net/",
+                                                       "control_source_url":  "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+                                                   }
+                                               ]
+                             },
+                      "VN":  {
+                                 "country_code":  "VN",
+                                 "country_name":  "Viet Nam",
+                                 "emergency_numbers":  [
+                                                           {
+                                                               "record_id":  "emergency-VN-115",
+                                                               "full_name":  "Ambulance",
+                                                               "phone":  "115",
+                                                               "service_type":  "emergency",
+                                                               "source_url":  "http://tongdai111.vn/",
+                                                               "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+                                                           }
+                                                       ],
+                                 "helplines":  [
+
+                                               ]
+                             }
+                  },
+    "diagnostics":  [
+                        "AD emergency number did not agree; no value published.",
+                        "AD crisis line did not agree; no value published.",
+                        "AE emergency number did not agree; no value published.",
+                        "AE crisis line did not agree; no value published.",
+                        "AF emergency number did not agree; no value published.",
+                        "AF crisis line missing from the control source; previous value retained.",
+                        "AG emergency number did not agree; no value published.",
+                        "AG crisis line did not agree; no value published.",
+                        "AI emergency number did not agree; no value published.",
+                        "AI crisis line did not agree; no value published.",
+                        "AL emergency number did not agree; no value published.",
+                        "AL crisis line did not agree; no value published.",
+                        "AM emergency number did not agree; no value published.",
+                        "AM crisis line did not agree; no value published.",
+                        "AO emergency number did not agree; no value published.",
+                        "AO crisis line missing from the control source; previous value retained.",
+                        "AQ emergency number did not agree; no value published.",
+                        "AQ crisis line missing from the control source; previous value retained.",
+                        "AR crisis line did not agree; no value published.",
+                        "AS emergency number did not agree; no value published.",
+                        "AS crisis line did not agree; no value published.",
+                        "AT emergency number did not agree; no value published.",
+                        "AW emergency number did not agree; no value published.",
+                        "AW crisis line did not agree; no value published.",
+                        "AX emergency number did not agree; no value published.",
+                        "AX crisis line did not agree; no value published.",
+                        "AZ emergency number did not agree; no value published.",
+                        "AZ crisis line missing from the control source; previous value retained.",
+                        "BA emergency number did not agree; no value published.",
+                        "BA crisis line did not agree; no value published.",
+                        "BB emergency number did not agree; no value published.",
+                        "BB crisis line did not agree; no value published.",
+                        "BD emergency number did not agree; no value published.",
+                        "BD crisis line did not agree; no value published.",
+                        "BF emergency number did not agree; no value published.",
+                        "BF crisis line missing from the control source; previous value retained.",
+                        "BG emergency number did not agree; no value published.",
+                        "BG crisis line did not agree; no value published.",
+                        "BH emergency number did not agree; no value published.",
+                        "BH crisis line did not agree; no value published.",
+                        "BI emergency number did not agree; no value published.",
+                        "BI crisis line did not agree; no value published.",
+                        "BJ emergency number did not agree; no value published.",
+                        "BJ crisis line did not agree; no value published.",
+                        "BL emergency number did not agree; no value published.",
+                        "BL crisis line did not agree; no value published.",
+                        "BM emergency number did not agree; no value published.",
+                        "BM crisis line did not agree; no value published.",
+                        "BN emergency number did not agree; no value published.",
+                        "BN crisis line did not agree; no value published.",
+                        "BO emergency number did not agree; no value published.",
+                        "BO crisis line did not agree; no value published.",
+                        "BQ emergency number did not agree; no value published.",
+                        "BQ crisis line missing from the control source; previous value retained.",
+                        "BS emergency number did not agree; no value published.",
+                        "BS crisis line did not agree; no value published.",
+                        "BT emergency number did not agree; no value published.",
+                        "BT crisis line did not agree; no value published.",
+                        "BW emergency number did not agree; no value published.",
+                        "BW crisis line did not agree; no value published.",
+                        "BY emergency number did not agree; no value published.",
+                        "BY crisis line did not agree; no value published.",
+                        "BZ emergency number did not agree; no value published.",
+                        "BZ crisis line missing from the control source; previous value retained.",
+                        "CC emergency number did not agree; no value published.",
+                        "CC crisis line missing from the control source; previous value retained.",
+                        "CD emergency number did not agree; no value published.",
+                        "CD crisis line missing from the control source; previous value retained.",
+                        "CF emergency number did not agree; no value published.",
+                        "CF crisis line missing from the control source; previous value retained.",
+                        "CG emergency number did not agree; no value published.",
+                        "CG crisis line missing from the control source; previous value retained.",
+                        "CI emergency number did not agree; no value published.",
+                        "CI crisis line did not agree; no value published.",
+                        "CK emergency number did not agree; no value published.",
+                        "CK crisis line missing from the control source; previous value retained.",
+                        "CL emergency number did not agree; no value published.",
+                        "CL crisis line did not agree; no value published.",
+                        "CM emergency number did not agree; no value published.",
+                        "CM crisis line did not agree; no value published.",
+                        "CN crisis line did not agree; no value published.",
+                        "CO emergency number did not agree; no value published.",
+                        "CO crisis line did not agree; no value published.",
+                        "CR emergency number did not agree; no value published.",
+                        "CR crisis line did not agree; no value published.",
+                        "CU emergency number did not agree; no value published.",
+                        "CU crisis line did not agree; no value published.",
+                        "CV emergency number did not agree; no value published.",
+                        "CV crisis line missing from the control source; previous value retained.",
+                        "CW emergency number did not agree; no value published.",
+                        "CW crisis line did not agree; no value published.",
+                        "CX emergency number did not agree; no value published.",
+                        "CX crisis line missing from the control source; previous value retained.",
+                        "CY crisis line did not agree; no value published.",
+                        "CZ crisis line did not agree; no value published.",
+                        "DE crisis line did not agree; no value published.",
+                        "DJ emergency number did not agree; no value published.",
+                        "DJ crisis line missing from the control source; previous value retained.",
+                        "DM emergency number did not agree; no value published.",
+                        "DM crisis line did not agree; no value published.",
+                        "DO emergency number did not agree; no value published.",
+                        "DO crisis line did not agree; no value published.",
+                        "DZ emergency number did not agree; no value published.",
+                        "DZ crisis line did not agree; no value published.",
+                        "EC emergency number did not agree; no value published.",
+                        "EC crisis line did not agree; no value published.",
+                        "EG emergency number did not agree; no value published.",
+                        "EG crisis line did not agree; no value published.",
+                        "EH emergency number did not agree; no value published.",
+                        "EH crisis line missing from the control source; previous value retained.",
+                        "ER emergency number did not agree; no value published.",
+                        "ER crisis line missing from the control source; previous value retained.",
+                        "ET emergency number did not agree; no value published.",
+                        "ET crisis line did not agree; no value published.",
+                        "FJ emergency number did not agree; no value published.",
+                        "FJ crisis line did not agree; no value published.",
+                        "FK emergency number did not agree; no value published.",
+                        "FK crisis line did not agree; no value published.",
+                        "FM emergency number did not agree; no value published.",
+                        "FM crisis line missing from the control source; previous value retained.",
+                        "FO emergency number did not agree; no value published.",
+                        "FO crisis line did not agree; no value published.",
+                        "GA emergency number did not agree; no value published.",
+                        "GA crisis line missing from the control source; previous value retained.",
+                        "GD emergency number did not agree; no value published.",
+                        "GD crisis line did not agree; no value published.",
+                        "GE emergency number did not agree; no value published.",
+                        "GE crisis line did not agree; no value published.",
+                        "GF emergency number did not agree; no value published.",
+                        "GF crisis line did not agree; no value published.",
+                        "GG emergency number did not agree; no value published.",
+                        "GG crisis line did not agree; no value published.",
+                        "GH emergency number did not agree; no value published.",
+                        "GH crisis line did not agree; no value published.",
+                        "GI emergency number did not agree; no value published.",
+                        "GI crisis line did not agree; no value published.",
+                        "GL emergency number did not agree; no value published.",
+                        "GL crisis line did not agree; no value published.",
+                        "GM emergency number did not agree; no value published.",
+                        "GM crisis line missing from the control source; previous value retained.",
+                        "GN emergency number did not agree; no value published.",
+                        "GN crisis line missing from the control source; previous value retained.",
+                        "GP emergency number did not agree; no value published.",
+                        "GP crisis line did not agree; no value published.",
+                        "GQ emergency number did not agree; no value published.",
+                        "GQ crisis line missing from the control source; previous value retained.",
+                        "GR emergency number did not agree; no value published.",
+                        "GS emergency number did not agree; no value published.",
+                        "GS crisis line missing from the control source; previous value retained.",
+                        "GT emergency number did not agree; no value published.",
+                        "GT crisis line did not agree; no value published.",
+                        "GU emergency number did not agree; no value published.",
+                        "GU crisis line did not agree; no value published.",
+                        "GW emergency number did not agree; no value published.",
+                        "GW crisis line missing from the control source; previous value retained.",
+                        "GY emergency number did not agree; no value published.",
+                        "GY crisis line did not agree; no value published.",
+                        "HN emergency number did not agree; no value published.",
+                        "HN crisis line did not agree; no value published.",
+                        "HR crisis line did not agree; no value published.",
+                        "HT emergency number did not agree; no value published.",
+                        "HT crisis line did not agree; no value published.",
+                        "IL emergency number did not agree; no value published.",
+                        "IL crisis line did not agree; no value published.",
+                        "IM emergency number did not agree; no value published.",
+                        "IM crisis line did not agree; no value published.",
+                        "IN emergency number did not agree; no value published.",
+                        "IN crisis line did not agree; no value published.",
+                        "IO emergency number did not agree; no value published.",
+                        "IO crisis line missing from the control source; previous value retained.",
+                        "IQ emergency number did not agree; no value published.",
+                        "IQ crisis line did not agree; no value published.",
+                        "IR emergency number did not agree; no value published.",
+                        "IR crisis line did not agree; no value published.",
+                        "IT crisis line did not agree; no value published.",
+                        "JE emergency number did not agree; no value published.",
+                        "JE crisis line did not agree; no value published.",
+                        "JM emergency number did not agree; no value published.",
+                        "JM crisis line did not agree; no value published.",
+                        "JO emergency number did not agree; no value published.",
+                        "JO crisis line did not agree; no value published.",
+                        "JP crisis line did not agree; no value published.",
+                        "KE emergency number did not agree; no value published.",
+                        "KE crisis line did not agree; no value published.",
+                        "KG emergency number did not agree; no value published.",
+                        "KG crisis line did not agree; no value published.",
+                        "KH emergency number did not agree; no value published.",
+                        "KH crisis line did not agree; no value published.",
+                        "KI emergency number did not agree; no value published.",
+                        "KI crisis line did not agree; no value published.",
+                        "KM emergency number did not agree; no value published.",
+                        "KM crisis line missing from the control source; previous value retained.",
+                        "KN emergency number did not agree; no value published.",
+                        "KN crisis line did not agree; no value published.",
+                        "KP emergency number did not agree; no value published.",
+                        "KP crisis line missing from the control source; previous value retained.",
+                        "KR crisis line did not agree; no value published.",
+                        "KW emergency number did not agree; no value published.",
+                        "KW crisis line did not agree; no value published.",
+                        "KY emergency number did not agree; no value published.",
+                        "KY crisis line did not agree; no value published.",
+                        "KZ emergency number did not agree; no value published.",
+                        "KZ crisis line did not agree; no value published.",
+                        "LA emergency number did not agree; no value published.",
+                        "LA crisis line did not agree; no value published.",
+                        "LB emergency number did not agree; no value published.",
+                        "LB crisis line did not agree; no value published.",
+                        "LC emergency number did not agree; no value published.",
+                        "LC crisis line did not agree; no value published.",
+                        "LI emergency number did not agree; no value published.",
+                        "LI crisis line did not agree; no value published.",
+                        "LK emergency number did not agree; no value published.",
+                        "LK crisis line did not agree; no value published.",
+                        "LR emergency number did not agree; no value published.",
+                        "LR crisis line did not agree; no value published.",
+                        "LS emergency number did not agree; no value published.",
+                        "LS crisis line missing from the control source; previous value retained.",
+                        "LY emergency number did not agree; no value published.",
+                        "LY crisis line missing from the control source; previous value retained.",
+                        "MA emergency number did not agree; no value published.",
+                        "MA crisis line did not agree; no value published.",
+                        "MC emergency number did not agree; no value published.",
+                        "MC crisis line did not agree; no value published.",
+                        "MD emergency number did not agree; no value published.",
+                        "MD crisis line did not agree; no value published.",
+                        "ME emergency number did not agree; no value published.",
+                        "ME crisis line did not agree; no value published.",
+                        "MF emergency number did not agree; no value published.",
+                        "MF crisis line did not agree; no value published.",
+                        "MG emergency number did not agree; no value published.",
+                        "MG crisis line missing from the control source; previous value retained.",
+                        "MH emergency number did not agree; no value published.",
+                        "MH crisis line did not agree; no value published.",
+                        "MK emergency number did not agree; no value published.",
+                        "MK crisis line did not agree; no value published.",
+                        "ML emergency number did not agree; no value published.",
+                        "ML crisis line did not agree; no value published.",
+                        "MM emergency number did not agree; no value published.",
+                        "MM crisis line did not agree; no value published.",
+                        "MN emergency number did not agree; no value published.",
+                        "MN crisis line did not agree; no value published.",
+                        "MO crisis line did not agree; no value published.",
+                        "MP emergency number did not agree; no value published.",
+                        "MP crisis line did not agree; no value published.",
+                        "MQ emergency number did not agree; no value published.",
+                        "MQ crisis line did not agree; no value published.",
+                        "MR emergency number did not agree; no value published.",
+                        "MR crisis line missing from the control source; previous value retained.",
+                        "MS emergency number did not agree; no value published.",
+                        "MS crisis line missing from the control source; previous value retained.",
+                        "MU emergency number did not agree; no value published.",
+                        "MU crisis line did not agree; no value published.",
+                        "MV emergency number did not agree; no value published.",
+                        "MV crisis line did not agree; no value published.",
+                        "MW emergency number did not agree; no value published.",
+                        "MW crisis line did not agree; no value published.",
+                        "MZ emergency number did not agree; no value published.",
+                        "MZ crisis line missing from the control source; previous value retained.",
+                        "NC emergency number did not agree; no value published.",
+                        "NC crisis line did not agree; no value published.",
+                        "NE emergency number did not agree; no value published.",
+                        "NE crisis line missing from the control source; previous value retained.",
+                        "NG emergency number did not agree; no value published.",
+                        "NG crisis line did not agree; no value published.",
+                        "NI emergency number did not agree; no value published.",
+                        "NI crisis line did not agree; no value published.",
+                        "NP emergency number did not agree; no value published.",
+                        "NP crisis line did not agree; no value published.",
+                        "NR emergency number did not agree; no value published.",
+                        "NR crisis line did not agree; no value published.",
+                        "NU emergency number did not agree; no value published.",
+                        "NU crisis line missing from the control source; previous value retained.",
+                        "OM emergency number did not agree; no value published.",
+                        "OM crisis line did not agree; no value published.",
+                        "PA emergency number did not agree; no value published.",
+                        "PA crisis line did not agree; no value published.",
+                        "PE emergency number did not agree; no value published.",
+                        "PE crisis line did not agree; no value published.",
+                        "PF emergency number did not agree; no value published.",
+                        "PF crisis line did not agree; no value published.",
+                        "PG emergency number did not agree; no value published.",
+                        "PG crisis line did not agree; no value published.",
+                        "PK emergency number did not agree; no value published.",
+                        "PK crisis line did not agree; no value published.",
+                        "PM emergency number did not agree; no value published.",
+                        "PM crisis line did not agree; no value published.",
+                        "PR emergency number did not agree; no value published.",
+                        "PR crisis line did not agree; no value published.",
+                        "PS emergency number did not agree; no value published.",
+                        "PS crisis line did not agree; no value published.",
+                        "PW emergency number did not agree; no value published.",
+                        "PW crisis line did not agree; no value published.",
+                        "PY emergency number did not agree; no value published.",
+                        "PY crisis line did not agree; no value published.",
+                        "QA emergency number did not agree; no value published.",
+                        "QA crisis line did not agree; no value published.",
+                        "RE emergency number did not agree; no value published.",
+                        "RE crisis line did not agree; no value published.",
+                        "RO emergency number did not agree; no value published.",
+                        "RO crisis line did not agree; no value published.",
+                        "RS emergency number did not agree; no value published.",
+                        "RS crisis line did not agree; no value published.",
+                        "RU emergency number did not agree; no value published.",
+                        "RU crisis line did not agree; no value published.",
+                        "RW emergency number did not agree; no value published.",
+                        "RW crisis line did not agree; no value published.",
+                        "SA emergency number did not agree; no value published.",
+                        "SA crisis line did not agree; no value published.",
+                        "SB emergency number did not agree; no value published.",
+                        "SB crisis line did not agree; no value published.",
+                        "SC emergency number did not agree; no value published.",
+                        "SC crisis line did not agree; no value published.",
+                        "SD emergency number did not agree; no value published.",
+                        "SD crisis line did not agree; no value published.",
+                        "SH emergency number did not agree; no value published.",
+                        "SH crisis line missing from the control source; previous value retained.",
+                        "SL emergency number did not agree; no value published.",
+                        "SL crisis line did not agree; no value published.",
+                        "SM emergency number did not agree; no value published.",
+                        "SM crisis line did not agree; no value published.",
+                        "SN emergency number did not agree; no value published.",
+                        "SN crisis line did not agree; no value published.",
+                        "SO emergency number did not agree; no value published.",
+                        "SO crisis line missing from the control source; previous value retained.",
+                        "SR emergency number did not agree; no value published.",
+                        "SR crisis line did not agree; no value published.",
+                        "SS emergency number did not agree; no value published.",
+                        "SS crisis line did not agree; no value published.",
+                        "ST emergency number did not agree; no value published.",
+                        "ST crisis line did not agree; no value published.",
+                        "SV emergency number did not agree; no value published.",
+                        "SV crisis line did not agree; no value published.",
+                        "SX emergency number did not agree; no value published.",
+                        "SX crisis line did not agree; no value published.",
+                        "SY emergency number did not agree; no value published.",
+                        "SY crisis line did not agree; no value published.",
+                        "SZ emergency number did not agree; no value published.",
+                        "SZ crisis line did not agree; no value published.",
+                        "TC emergency number did not agree; no value published.",
+                        "TC crisis line missing from the control source; previous value retained.",
+                        "TD emergency number did not agree; no value published.",
+                        "TD crisis line missing from the control source; previous value retained.",
+                        "TG emergency number did not agree; no value published.",
+                        "TG crisis line did not agree; no value published.",
+                        "TJ emergency number did not agree; no value published.",
+                        "TJ crisis line did not agree; no value published.",
+                        "TK emergency number did not agree; no value published.",
+                        "TK crisis line missing from the control source; previous value retained.",
+                        "TL emergency number did not agree; no value published.",
+                        "TL crisis line did not agree; no value published.",
+                        "TM emergency number did not agree; no value published.",
+                        "TM crisis line did not agree; no value published.",
+                        "TN emergency number did not agree; no value published.",
+                        "TN crisis line did not agree; no value published.",
+                        "TO emergency number did not agree; no value published.",
+                        "TO crisis line did not agree; no value published.",
+                        "TR emergency number did not agree; no value published.",
+                        "TR crisis line did not agree; no value published.",
+                        "TT emergency number did not agree; no value published.",
+                        "TT crisis line did not agree; no value published.",
+                        "TV emergency number did not agree; no value published.",
+                        "TV crisis line missing from the control source; previous value retained.",
+                        "TZ emergency number did not agree; no value published.",
+                        "TZ crisis line did not agree; no value published.",
+                        "UA emergency number did not agree; no value published.",
+                        "UA crisis line did not agree; no value published.",
+                        "UG emergency number did not agree; no value published.",
+                        "UG crisis line did not agree; no value published.",
+                        "UY emergency number did not agree; no value published.",
+                        "UY crisis line did not agree; no value published.",
+                        "UZ emergency number did not agree; no value published.",
+                        "UZ crisis line did not agree; no value published.",
+                        "VA emergency number did not agree; no value published.",
+                        "VA crisis line did not agree; no value published.",
+                        "VC emergency number did not agree; no value published.",
+                        "VC crisis line did not agree; no value published.",
+                        "VE emergency number did not agree; no value published.",
+                        "VE crisis line did not agree; no value published.",
+                        "VG emergency number did not agree; no value published.",
+                        "VG crisis line missing from the control source; previous value retained.",
+                        "VI emergency number did not agree; no value published.",
+                        "VI crisis line did not agree; no value published.",
+                        "VN crisis line did not agree; no value published.",
+                        "WF emergency number did not agree; no value published.",
+                        "WF crisis line missing from the control source; previous value retained.",
+                        "WS emergency number did not agree; no value published.",
+                        "WS crisis line did not agree; no value published.",
+                        "YT emergency number did not agree; no value published.",
+                        "YT crisis line did not agree; no value published.",
+                        "ZA emergency number did not agree; no value published.",
+                        "ZA crisis line did not agree; no value published.",
+                        "ZM emergency number did not agree; no value published.",
+                        "ZM crisis line did not agree; no value published."
+                    ]
+}

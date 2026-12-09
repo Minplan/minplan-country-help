@@ -1,0 +1,135 @@
+name: Minplan country-help publish
+
+# Publishes the approved catalog on main to GitHub Pages and verifies the
+# public HTTPS document. Runs when an approved change reaches main (a merged
+# approval pull request) or by hand. Rollback: run it by hand with an earlier
+# revision from country-help/versions; it restores that revision on main,
+# publishes and verifies it. Every revision stays in the history.
+
+on:
+  push:
+    branches: [main]
+    paths: [country-help/current.json]
+  workflow_dispatch:
+    inputs:
+      rollback_revision:
+        description: Leave empty to publish the approved catalog on main. To roll back, give a revision from country-help/versions (file name without .json).
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: minplan-country-help-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      COUNTRY_HELP_SMTP_HOST: ${{ secrets.COUNTRY_HELP_SMTP_HOST }}
+      COUNTRY_HELP_SMTP_PORT: ${{ secrets.COUNTRY_HELP_SMTP_PORT }}
+      COUNTRY_HELP_SMTP_USER: ${{ secrets.COUNTRY_HELP_SMTP_USER }}
+      COUNTRY_HELP_SMTP_PASSWORD: ${{ secrets.COUNTRY_HELP_SMTP_PASSWORD }}
+      COUNTRY_HELP_SMTP_FROM: ${{ secrets.COUNTRY_HELP_SMTP_FROM }}
+      COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
+      MINPLAN_COUNTRY_HELP_CATALOG_URL: ${{ vars.MINPLAN_COUNTRY_HELP_CATALOG_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Roll back to an earlier revision
+        if: inputs.rollback_revision != ''
+        shell: pwsh
+        env:
+          REVISION: ${{ inputs.rollback_revision }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          ./tool/country-help/country-help.ps1 -Mode Restore -Revision $env:REVISION
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add country-help/current.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Output "Revision $env:REVISION is already the approved catalog."; exit 0 }
+          git commit -m "data: roll back the country-help catalog to $env:REVISION (requested by $env:ACTOR)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin HEAD:main
+
+      - name: Validate the approved catalog and its history entry
+        shell: pwsh
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          $current = Get-Content ./country-help/current.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          Test-ApprovedCountryHelpDocument $current
+          $history = "./country-help/versions/$($current.revision).json"
+          if (-not (Test-Path $history)) { throw "Revision $($current.revision) has no history file." }
+          $saved = Get-Content $history -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ((ConvertTo-Json $saved -Depth 100 -Compress) -ne (ConvertTo-Json $current -Depth 100 -Compress)) {
+            throw "current.json differs from its history file $history."
+          }
+          Write-Output "Publishing revision $($current.revision)."
+
+      - name: Stage the catalog and its history
+        shell: pwsh
+        run: |
+          $site = Join-Path $env:RUNNER_TEMP 'country-help-pages'
+          $versions = Join-Path $site 'country-help/versions'
+          New-Item -ItemType Directory -Path $versions -Force | Out-Null
+          Copy-Item ./country-help/current.json (Join-Path $site 'country-help/current.json')
+          Copy-Item ./country-help/versions/*.json $versions
+          $index = @(Get-ChildItem ./country-help/versions -Filter *.json | Sort-Object Name -Descending | ForEach-Object { $_.BaseName })
+          ConvertTo-Json -InputObject @{ revisions = $index } -Depth 5 | Set-Content (Join-Path $site 'country-help/versions/index.json') -Encoding utf8
+          New-Item -ItemType File -Path (Join-Path $site '.nojekyll') -Force | Out-Null
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/country-help-pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify the public catalog
+        shell: pwsh
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          $env:MINPLAN_COUNTRY_HELP_CATALOG_URL = $env:PAGE_URL.TrimEnd('/') + '/country-help/current.json'
+          ./tool/country-help/country-help.ps1 -Mode Verify
+
+      - name: Close an earlier publication alert
+        shell: pwsh
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          Invoke-CountryHelpNotification `
+            -StatePath ./country-help/notification-state.json `
+            -FailureReason $null `
+            -Source 'publication' `
+            -ApprovedJsonAvailable $true | Out-Null
+
+      - name: Report a failure
+        if: failure()
+        shell: pwsh
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          Invoke-CountryHelpNotification `
+            -StatePath ./country-help/notification-state.json `
+            -FailureReason "Publishing the country-help catalog failed ($env:RUN_URL)." `
+            -Source 'publication' `
+            -ApprovedJsonAvailable (Get-PublishedJsonAvailability $env:MINPLAN_COUNTRY_HELP_CATALOG_URL) | Out-Null

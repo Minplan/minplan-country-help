@@ -1,0 +1,45 @@
+name: Minplan country-help daily monitor
+
+# Daily: checks that the monthly check ran and completed, that the last
+# publication succeeded, and that the public URL serves the approved revision
+# on main, and that no approval request has waited more than 14 days. It also
+# re-enables the monthly check if GitHub disabled it for inactivity. A failure
+# opens one issue (and one e-mail when SMTP is configured);
+# recovery closes it.
+
+on:
+  schedule:
+    - cron: "31 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  # write: re-enable the monthly check if GitHub disabled it for inactivity.
+  actions: write
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: minplan-country-help-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the monthly check, the publication and the public catalog
+        shell: pwsh
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+          COUNTRY_HELP_SMTP_HOST: ${{ secrets.COUNTRY_HELP_SMTP_HOST }}
+          COUNTRY_HELP_SMTP_PORT: ${{ secrets.COUNTRY_HELP_SMTP_PORT }}
+          COUNTRY_HELP_SMTP_USER: ${{ secrets.COUNTRY_HELP_SMTP_USER }}
+          COUNTRY_HELP_SMTP_PASSWORD: ${{ secrets.COUNTRY_HELP_SMTP_PASSWORD }}
+          COUNTRY_HELP_SMTP_FROM: ${{ secrets.COUNTRY_HELP_SMTP_FROM }}
+          COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
+          MINPLAN_COUNTRY_HELP_CATALOG_URL: ${{ vars.MINPLAN_COUNTRY_HELP_CATALOG_URL }}
+        run: ./tool/country-help/country-help.ps1 -Mode Monitor
