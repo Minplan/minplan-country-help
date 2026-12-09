@@ -552,7 +552,7 @@ function Get-AvailableApprovedJson {
         return $false
     }
     try {
-        $document = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+        $document = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
         Test-ApprovedCountryHelpDocument $document
         return $true
     }
@@ -840,7 +840,7 @@ function Invoke-CountryHelpNotification {
 
     $state = [ordered]@{ active_failure = $null }
     if ([System.IO.File]::Exists([System.IO.Path]::GetFullPath($StatePath))) {
-        $savedState = Get-Content -LiteralPath $StatePath -Raw | ConvertFrom-Json
+        $savedState = Get-Content -LiteralPath $StatePath -Raw -Encoding UTF8 | ConvertFrom-Json
         $state.active_failure = Get-PropertyValue $savedState 'active_failure'
     }
     $sender = $SendMail

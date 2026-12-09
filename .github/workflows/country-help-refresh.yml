@@ -61,7 +61,7 @@ jobs:
           git push origin $branch
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          $summary = Get-Content "$env:RUNNER_TEMP/summary.md" -Raw
+          $summary = Get-Content "$env:RUNNER_TEMP/summary.md" -Raw -Encoding utf8
           $body = @"
           The monthly check found changes to the country help catalog. Nothing has been published.
 

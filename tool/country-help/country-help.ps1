@@ -47,7 +47,7 @@ function Get-CurrentApprovedDocument {
         return $null
     }
     try {
-        $document = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+        $document = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
         Test-ApprovedCountryHelpDocument $document
         return $document
     }
@@ -122,7 +122,7 @@ function Invoke-Restore {
     if (-not (Test-Path -LiteralPath $versionPath)) {
         throw "The requested country-help version was not found: $Revision"
     }
-    $document = Get-Content -LiteralPath $versionPath -Raw | ConvertFrom-Json
+    $document = Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8 | ConvertFrom-Json
     Test-ApprovedCountryHelpDocument $document
     Write-AtomicText $CurrentPath (ConvertTo-Json -InputObject $document -Depth 100)
     Write-Output "Restored country-help revision $Revision."

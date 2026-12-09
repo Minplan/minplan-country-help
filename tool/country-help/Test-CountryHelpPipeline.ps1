@@ -300,6 +300,23 @@ try {
     Assert-True ((Compare-CountryHelpDocument -Previous $null -Candidate $first).Summary -like '*DK**: country added*') 'A first catalog was not shown as added countries.'
     Write-Output 'PASS: candidate changes are detected per record and summarised for approval.'
 
+    # Files are UTF-8 without BOM. Windows PowerShell reads such files as ANSI
+    # unless told otherwise, which garbled non-Latin names and made a monthly
+    # check report every such name as changed.
+    $unicodeName = 'Mind Självmordslinjen — #いのちSOS'
+    $unicode = $withVerified | ConvertTo-Json -Depth 100 | ConvertFrom-Json
+    $unicode.countries.DK.helplines[0].full_name = $unicodeName
+    $unicodeHistory = Join-Path $directory 'unicode-history'
+    $unicodeCurrent = Join-Path $directory 'unicode-current.json'
+    New-Item -ItemType Directory -Path $unicodeHistory -Force | Out-Null
+    [System.IO.File]::WriteAllText((Join-Path $unicodeHistory 'unicode-rev.json'), (ConvertTo-Json -InputObject $unicode -Depth 100), [System.Text.UTF8Encoding]::new($false))
+    & (Join-Path $PSScriptRoot 'country-help.ps1') -Mode Restore -Revision 'unicode-rev' -CurrentPath $unicodeCurrent -HistoryDirectory $unicodeHistory | Out-Null
+    $restored = [System.IO.File]::ReadAllText($unicodeCurrent, [System.Text.UTF8Encoding]::new($false)) | ConvertFrom-Json
+    Assert-True ($restored.countries.DK.helplines[0].full_name -eq $unicodeName) 'A restored revision changed non-Latin text.'
+    $reread = [System.IO.File]::ReadAllText($unicodeCurrent, [System.Text.UTF8Encoding]::new($false)) | ConvertFrom-Json
+    Assert-True (-not (Compare-CountryHelpDocument -Previous $reread -Candidate $unicode).Changed) 'Identical non-Latin text was reported as a change.'
+    Write-Output 'PASS: non-Latin text survives a restore unchanged (UTF-8 without BOM).'
+
     Assert-True ((Get-PublicationFailure -Uri '' -ExpectedRevision 'x') -like '*not configured*') 'A missing public URL was not reported.'
     Assert-True ((Get-PublicationFailure -Uri 'http://127.0.0.1:1/current.json' -ExpectedRevision 'x') -like '*unavailable or invalid*') 'An unreachable public catalog was not reported.'
     Write-Output 'PASS: the publication check reports a missing or unreachable public catalog.'
