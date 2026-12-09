@@ -315,14 +315,17 @@ try {
         Assert-True (-not (Test-CountryHelpEmailConfigured)) 'E-mail was reported as configured without SMTP settings.'
         $calls = & (Get-Module CountryHelpPipeline) {
             $script:FakeIssues = [System.Collections.Generic.List[object]]::new()
+            $script:FakePull = [pscustomobject]@{ number = 99; title = 'Minplan country-help alert: publication'; body = ''; state = 'open'; pull_request = [pscustomobject]@{ url = 'https://example.invalid/pull/99' } }
             $script:FakeCalls = [System.Collections.Generic.List[string]]::new()
             function script:Invoke-RestMethod {
                 param($Uri, $Headers, $Method, $ContentType, $Body, $TimeoutSec)
                 $script:FakeCalls.Add("$Method $Uri")
-                if ($Method -eq 'Get') { return @($script:FakeIssues | Where-Object { $_.state -eq 'open' }) }
+                # A real issue list: plain issues have no pull_request property, and an
+                # open pull request with the same title must be ignored.
+                if ($Method -eq 'Get') { return @(@($script:FakePull) + @($script:FakeIssues | Where-Object { $_.state -eq 'open' })) }
                 $data = $Body | ConvertFrom-Json
                 if ($Method -eq 'Post') {
-                    $issue = [pscustomobject]@{ number = $script:FakeIssues.Count + 1; title = $data.title; body = $data.body; state = 'open'; pull_request = $null }
+                    $issue = [pscustomobject]@{ number = $script:FakeIssues.Count + 1; title = $data.title; body = $data.body; state = 'open' }
                     $script:FakeIssues.Add($issue)
                     return $issue
                 }
@@ -346,6 +349,7 @@ try {
                 OtherTitle = $script:FakeIssues[1].title; OtherRecovered = $otherRecovered
                 StateAfterOther = $stateAfterOther; OtherState = $script:FakeIssues[1].state
                 State = $script:FakeIssues[0].state; Recovered = $recovered
+                PullTouched = @($script:FakeCalls | Where-Object { $_ -like '*/issues/99' }).Count
             }
             Remove-Item function:script:Invoke-RestMethod
             $result
@@ -356,6 +360,7 @@ try {
         Assert-True ($calls.Title -eq 'Minplan country-help alert: publication' -and $calls.OtherTitle -eq 'Minplan country-help alert: monthly check') 'Each workflow did not get its own alert issue.'
         Assert-True ($calls.OtherRecovered -eq 'recovery-notified' -and $calls.OtherState -eq 'closed' -and $calls.StateAfterOther -eq 'open') 'Recovery of one workflow closed another workflow''s alert.'
         Assert-True ($calls.Recovered -eq 'recovery-notified' -and $calls.State -eq 'closed') 'Recovery did not close the alert issue.'
+        Assert-True ($calls.PullTouched -eq 0) 'A pull request with the alert title was treated as the alert issue.'
         Write-Output 'PASS: without SMTP an alert is one issue per workflow without errors, and only that workflow''s recovery closes it.'
     }
     finally {

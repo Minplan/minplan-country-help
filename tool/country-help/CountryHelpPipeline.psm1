@@ -25,6 +25,13 @@ function Get-PropertyValue {
     return ,$property.Value
 }
 
+function Test-IsPullRequest {
+    param([Parameter(Mandatory = $true)]$Item)
+
+    $property = $Item.PSObject.Properties['pull_request']
+    return ($null -ne $property -and $null -ne $property.Value)
+}
+
 function Get-PropertyNames {
     param([Parameter(Mandatory = $true)]$Object)
 
@@ -732,8 +739,13 @@ function Invoke-GitHubIssueNotification {
         -Headers $headers `
         -Method Get `
         -TimeoutSec 20
+    # The API returns pull requests in the issue list too; only they carry a
+    # pull_request property. Plain issues lack it entirely, so it must not be
+    # read directly under strict mode.
     $issue = @($openIssues | Where-Object {
-        $_.title -eq $title -and $null -eq $_.pull_request
+        $null -ne $_ -and
+        [string](Get-PropertyValue $_ 'title') -eq $title -and
+        -not (Test-IsPullRequest $_)
     } | Select-Object -First 1)
     if ($issue.Count -gt 0) {
         $issue = $issue[0]
@@ -755,8 +767,8 @@ function Invoke-GitHubIssueNotification {
                 -Body (ConvertTo-Json -InputObject @{ title = $title; body = $body } -Depth 10) `
                 -TimeoutSec 20
         }
-        elseif ($issue.body -notlike '*<!-- country-help-failure-email-sent -->*' -and
-            $issue.body -notlike '*<!-- country-help-email-not-configured -->*') {
+        elseif ([string](Get-PropertyValue $issue 'body') -notlike '*<!-- country-help-failure-email-sent -->*' -and
+            [string](Get-PropertyValue $issue 'body') -notlike '*<!-- country-help-email-not-configured -->*') {
             Invoke-RestMethod `
                 -Uri "$baseUrl/issues/$($issue.number)" `
                 -Headers $headers `
@@ -765,13 +777,13 @@ function Invoke-GitHubIssueNotification {
                 -Body (ConvertTo-Json -InputObject @{ body = $body } -Depth 10) `
                 -TimeoutSec 20 | Out-Null
         }
-        if ($issue.body -like '*<!-- country-help-failure-email-sent -->*') {
+        if ([string](Get-PropertyValue $issue 'body') -like '*<!-- country-help-failure-email-sent -->*') {
             return 'duplicate-suppressed'
         }
         if (-not (Test-CountryHelpEmailConfigured)) {
             # The issue is the alert until e-mail is set up; GitHub notifies
             # the repository's watchers about it.
-            if ($issue.body -notlike '*<!-- country-help-email-not-configured -->*') {
+            if ([string](Get-PropertyValue $issue 'body') -notlike '*<!-- country-help-email-not-configured -->*') {
                 Invoke-RestMethod `
                     -Uri "$baseUrl/issues/$($issue.number)" `
                     -Headers $headers `
@@ -796,7 +808,7 @@ function Invoke-GitHubIssueNotification {
     }
 
     if ($null -ne $issue) {
-        $body = [string]$issue.body
+        $body = [string](Get-PropertyValue $issue 'body')
         if ($body -like '*<!-- country-help-failure-email-sent -->*') {
             $availableText = if ($ApprovedJsonAvailable) { 'available' } else { 'not available or not verified' }
             $timeText = $OccurredAt.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
