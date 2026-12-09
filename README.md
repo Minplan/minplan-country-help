@@ -43,6 +43,15 @@ Actions → **Minplan country-help publish** → Run workflow, with
 on `main`, publishes it and verifies the public URL. To return to a newer
 revision, run it again with that revision. No revision is ever deleted.
 
+## Dry run
+
+Actions → **Minplan country-help publish** → Run workflow, with `dry_run`
+enabled. Every check runs on the GitHub runner — including a rollback restore
+and validation when `rollback_revision` is also given — but nothing is pushed
+to `main`, deployed or closed, and no alert is opened. The public catalog is
+unchanged. The `Dry run summary` step reports the revision that was validated
+and staged.
+
 ## Repository settings
 
 - Settings → Pages → Source: **GitHub Actions**.
