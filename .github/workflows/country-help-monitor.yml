@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: "31 9 * * *"
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send a test e-mail through the SMTP account first
+        type: boolean
+        default: false
 
 permissions:
   # write: re-enable the monthly check if GitHub disabled it for inactivity.
@@ -30,7 +35,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Send a test e-mail
+        if: inputs.test_email == true
+        shell: pwsh
+        env:
+          COUNTRY_HELP_SMTP_HOST: ${{ secrets.COUNTRY_HELP_SMTP_HOST }}
+          COUNTRY_HELP_SMTP_PORT: ${{ secrets.COUNTRY_HELP_SMTP_PORT }}
+          COUNTRY_HELP_SMTP_USER: ${{ secrets.COUNTRY_HELP_SMTP_USER }}
+          COUNTRY_HELP_SMTP_PASSWORD: ${{ secrets.COUNTRY_HELP_SMTP_PASSWORD }}
+          COUNTRY_HELP_SMTP_FROM: ${{ secrets.COUNTRY_HELP_SMTP_FROM }}
+          COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
+        run: |
+          Import-Module ./tool/country-help/CountryHelpPipeline.psm1 -Force
+          if (-not (Test-CountryHelpEmailConfigured)) {
+            throw 'SMTP is not configured: set the COUNTRY_HELP_SMTP_* and COUNTRY_HELP_ALERT_EMAIL secrets.'
+          }
+          Send-CountryHelpEmail `
+            -Subject 'Minplan country-help: test e-mail' `
+            -Body "This is a test e-mail from the country-help monitor (run $env:GITHUB_RUN_ID). Alerts and approval requests are sent the same way."
+          Write-Output 'Test e-mail sent.'
+
       - name: Check the monthly check, the publication and the public catalog
+        # Runs even when the test e-mail failed.
+        if: ${{ !cancelled() }}
         shell: pwsh
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
