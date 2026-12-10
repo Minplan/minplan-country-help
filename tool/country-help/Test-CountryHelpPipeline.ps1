@@ -450,6 +450,11 @@ try {
         try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $mailError = $_.Exception.Message }
         Assert-True ($mailError -like 'The e-mail could not be sent (curl exit *') "A failed delivery was not reported (got: $mailError)."
         Assert-True ($mailError -notlike '*not-shown*') 'The error message revealed the password.'
+        Assert-True ($mailError -like '*curl: (6)*') "curl's error line is missing (got: $mailError)."
+        $m = Get-Module CountryHelpPipeline
+        $failure = & $m { Get-CurlFailureText -VerboseText "* Connected`r`n> AUTH PLAIN c2VjcmV0`r`n< 250-AUTH PLAIN LOGIN`r`n< 535 Incorrect authentication data`r`n* Closing`r`ncurl: (67) Login denied" }
+        Assert-True ($failure -eq '< 535 Incorrect authentication data | curl: (67) Login denied') "The server's refusal is not reported as expected (got: $failure)."
+        Assert-True ($failure -notlike '*c2VjcmV0*') 'The failure text revealed what curl sent.'
         Write-Output 'PASS: e-mail is sent with curl, greets with the sender''s domain and is UTF-8 encoded.'
     }
     finally {

@@ -728,7 +728,8 @@ function Send-CountryHelpEmail {
         # on the command line.
         $config = 'user = "{0}"' -f (ConvertTo-CurlConfigText (
                 '{0}:{1}' -f $env:COUNTRY_HELP_SMTP_USER.Trim(), $env:COUNTRY_HELP_SMTP_PASSWORD.Trim()))
-        $arguments = @('--config', '-', '--silent', '--show-error', '--max-time', '60', '--ssl-reqd',
+        # --verbose only to report the server's refusal; see below.
+        $arguments = @('--config', '-', '--verbose', '--silent', '--show-error', '--max-time', '60', '--ssl-reqd',
             '--url', $url, '--mail-from', $from.Address, '--mail-rcpt', $to.Address, '--upload-file', $file) |
             ForEach-Object { '"{0}"' -f ($_ -replace '"', '\"') }
         $start = [System.Diagnostics.ProcessStartInfo]::new($curl.Source, ($arguments -join ' '))
@@ -745,7 +746,7 @@ function Send-CountryHelpEmail {
             [void]$process.StandardOutput.ReadToEnd()
             $process.WaitForExit()
             if ($process.ExitCode -ne 0) {
-                $reason = ($errorText.Result -replace '\s+', ' ').Trim()
+                $reason = Get-CurlFailureText -VerboseText $errorText.Result
                 throw "The e-mail could not be sent (curl exit $($process.ExitCode)): $reason"
             }
         }
@@ -766,6 +767,17 @@ function Get-CountryHelpSmtpUrl {
     )
     # The path is the name curl gives in EHLO: a domain, not the runner.
     'smtp://{0}:{1}/{2}' -f $SmtpHost, $Port, $From.Host
+}
+
+function Get-CurlFailureText {
+    param([AllowEmptyString()][string]$VerboseText)
+    # Only the server's error replies ("< 535 ...") and curl's own error line.
+    # Never the lines curl sends ("> AUTH ..." carries the login), nor any
+    # other verbose output.
+    $lines = @($VerboseText -split "`r?`n" | Where-Object {
+            $_ -match '^< [45]\d\d[ -]' -or $_ -match '^curl: '
+        } | ForEach-Object { $_.Trim() })
+    $lines -join ' | '
 }
 
 function ConvertTo-CurlConfigText {
