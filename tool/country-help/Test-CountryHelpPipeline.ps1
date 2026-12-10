@@ -423,6 +423,34 @@ try {
         try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $mailError = $_.Exception.Message }
         Assert-True ($mailError -eq 'The COUNTRY_HELP_SMTP_PORT secret is not a number.') "A trailing line break in the sender was not trimmed, or a bad port was not named (got: $mailError)."
         Write-Output 'PASS: e-mail secrets are trimmed, and a malformed one is named without its value.'
+
+        # EHLO with the sender's domain, not the runner's name (2026-12-10:
+        # "Invalid HELO name" from mail.minplan.org).
+        $sender = [System.Net.Mail.MailAddress]::new('alerts@minplan.org')
+        $url = Get-CountryHelpSmtpUrl -SmtpHost 'mail.example.invalid' -Port 587 -From $sender
+        Assert-True ($url -eq 'smtp://mail.example.invalid:587/minplan.org') "The SMTP URL does not name the sender's domain (got: $url)."
+
+        $text = New-CountryHelpMailText -From $sender `
+            -To ([System.Net.Mail.MailAddress]::new('recipient@example.invalid')) `
+            -Subject 'Hjælpelinjer: ændringsforslag' -Body "Første linje`nAnden linje æøå"
+        Assert-True ($text -notmatch "(?<!`r)`n") 'The mail has a line break without CR.'
+        $head, $content = $text -split "`r`n`r`n", 2
+        Assert-True ($head -match '(?m)^From: Minplan <alerts@minplan\.org>\r?$') 'The From header is wrong.'
+        Assert-True ($head -match '(?m)^Message-ID: <[0-9a-f]{32}@minplan\.org>\r?$') 'The Message-ID is missing.'
+        $subjectWord = [regex]::Match($head, '(?m)^Subject: =\?UTF-8\?B\?(.+)\?=\r?$').Groups[1].Value
+        $decodedSubject = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($subjectWord))
+        Assert-True ($decodedSubject -eq 'Hjælpelinjer: ændringsforslag') "The subject is not UTF-8 encoded (got: $decodedSubject)."
+        $decodedBody = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($content -replace '\s', '')))
+        Assert-True ($decodedBody -eq "Første linje`r`nAnden linje æøå") "The body is not UTF-8 encoded (got: $decodedBody)."
+
+        # A failed delivery names curl's reason, never the password.
+        $env:COUNTRY_HELP_SMTP_PORT = '587'
+        $env:COUNTRY_HELP_SMTP_PASSWORD = 'pw-"with\quote-not-shown'
+        $mailError = $null
+        try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $mailError = $_.Exception.Message }
+        Assert-True ($mailError -like 'The e-mail could not be sent (curl exit *') "A failed delivery was not reported (got: $mailError)."
+        Assert-True ($mailError -notlike '*not-shown*') 'The error message revealed the password.'
+        Write-Output 'PASS: e-mail is sent with curl, greets with the sender''s domain and is UTF-8 encoded.'
     }
     finally {
         foreach ($name in $mailNames) { [Environment]::SetEnvironmentVariable($name, $savedMail[$name]) }

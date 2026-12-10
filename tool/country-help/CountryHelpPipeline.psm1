@@ -707,27 +707,97 @@ function Send-CountryHelpEmail {
         throw 'The COUNTRY_HELP_SMTP_PORT secret is not a number.'
     }
 
-    $message = [System.Net.Mail.MailMessage]::new(
-        $addresses['COUNTRY_HELP_SMTP_FROM'],
-        $addresses['COUNTRY_HELP_ALERT_EMAIL']
-    )
-    $message.Subject = $Subject
-    $message.Body = $Body
-    $message.BodyEncoding = [System.Text.Encoding]::UTF8
-    $message.SubjectEncoding = [System.Text.Encoding]::UTF8
-    $client = [System.Net.Mail.SmtpClient]::new($env:COUNTRY_HELP_SMTP_HOST.Trim(), $port)
+    # Sent with curl, as the alert mails on test2 (2026-12-10). .NET's
+    # SmtpClient greets with the machine name, and a GitHub runner's name has
+    # no domain, which mail.minplan.org refuses ("Invalid HELO name"). curl
+    # greets with the domain in the URL path: the sender's domain.
+    $from = $addresses['COUNTRY_HELP_SMTP_FROM']
+    $to = $addresses['COUNTRY_HELP_ALERT_EMAIL']
+    $url = Get-CountryHelpSmtpUrl -SmtpHost $env:COUNTRY_HELP_SMTP_HOST.Trim() -Port $port -From $from
+    $curl = Get-Command -Name 'curl.exe', 'curl' -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if ($null -eq $curl) {
+        throw 'curl is needed to send e-mail and was not found.'
+    }
+
+    $file = [System.IO.Path]::GetTempFileName()
     try {
-        $client.EnableSsl = $true
-        $client.Credentials = [System.Net.NetworkCredential]::new(
-            $env:COUNTRY_HELP_SMTP_USER.Trim(),
-            $env:COUNTRY_HELP_SMTP_PASSWORD.Trim()
-        )
-        $client.Send($message)
+        $mime = New-CountryHelpMailText -From $from -To $to -Subject $Subject -Body $Body
+        [System.IO.File]::WriteAllText($file, $mime, [System.Text.UTF8Encoding]::new($false))
+        # The login goes to curl on standard input (raw UTF-8, no BOM), never
+        # on the command line.
+        $config = 'user = "{0}"' -f (ConvertTo-CurlConfigText (
+                '{0}:{1}' -f $env:COUNTRY_HELP_SMTP_USER.Trim(), $env:COUNTRY_HELP_SMTP_PASSWORD.Trim()))
+        $arguments = @('--config', '-', '--silent', '--show-error', '--max-time', '60', '--ssl-reqd',
+            '--url', $url, '--mail-from', $from.Address, '--mail-rcpt', $to.Address, '--upload-file', $file) |
+            ForEach-Object { '"{0}"' -f ($_ -replace '"', '\"') }
+        $start = [System.Diagnostics.ProcessStartInfo]::new($curl.Source, ($arguments -join ' '))
+        $start.UseShellExecute = $false
+        $start.RedirectStandardInput = $true
+        $start.RedirectStandardOutput = $true
+        $start.RedirectStandardError = $true
+        $process = [System.Diagnostics.Process]::Start($start)
+        try {
+            $bytes = [System.Text.UTF8Encoding]::new($false).GetBytes($config + "`n")
+            $process.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
+            $process.StandardInput.Close()
+            $errorText = $process.StandardError.ReadToEndAsync()
+            [void]$process.StandardOutput.ReadToEnd()
+            $process.WaitForExit()
+            if ($process.ExitCode -ne 0) {
+                $reason = ($errorText.Result -replace '\s+', ' ').Trim()
+                throw "The e-mail could not be sent (curl exit $($process.ExitCode)): $reason"
+            }
+        }
+        finally {
+            $process.Dispose()
+        }
     }
     finally {
-        $message.Dispose()
-        $client.Dispose()
+        Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
     }
+}
+
+function Get-CountryHelpSmtpUrl {
+    param(
+        [Parameter(Mandatory = $true)][string]$SmtpHost,
+        [Parameter(Mandatory = $true)][int]$Port,
+        [Parameter(Mandatory = $true)][System.Net.Mail.MailAddress]$From
+    )
+    # The path is the name curl gives in EHLO: a domain, not the runner.
+    'smtp://{0}:{1}/{2}' -f $SmtpHost, $Port, $From.Host
+}
+
+function ConvertTo-CurlConfigText {
+    param([Parameter(Mandatory = $true)][string]$Value)
+    # A quoted value in a curl config file: backslash and quote are escaped.
+    $Value.Replace('\', '\\').Replace('"', '\"')
+}
+
+function New-CountryHelpMailText {
+    param(
+        [Parameter(Mandatory = $true)][System.Net.Mail.MailAddress]$From,
+        [Parameter(Mandatory = $true)][System.Net.Mail.MailAddress]$To,
+        [Parameter(Mandatory = $true)][string]$Subject,
+        [Parameter(Mandatory = $true)][string]$Body
+    )
+    $utf8 = [System.Text.Encoding]::UTF8
+    $subjectWord = '=?UTF-8?B?{0}?=' -f [Convert]::ToBase64String($utf8.GetBytes($Subject))
+    $bodyText = ($Body -replace "`r?`n", "`r`n")
+    $encoded = [Convert]::ToBase64String($utf8.GetBytes($bodyText), 'InsertLineBreaks')
+    $lines = @(
+        "From: Minplan <$($From.Address)>"
+        "To: $($To.Address)"
+        "Subject: $subjectWord"
+        'Date: ' + [datetime]::UtcNow.ToString('ddd, dd MMM yyyy HH:mm:ss +0000', [System.Globalization.CultureInfo]::InvariantCulture)
+        "Message-ID: <$([guid]::NewGuid().ToString('N'))@$($From.Host)>"
+        'MIME-Version: 1.0'
+        'Content-Type: text/plain; charset=UTF-8'
+        'Content-Transfer-Encoding: base64'
+        ''
+        $encoded
+    )
+    ($lines -join "`r`n") + "`r`n"
 }
 
 function Invoke-GitHubIssueNotification {
@@ -1005,6 +1075,8 @@ Export-ModuleMember -Function @(
     'New-ApprovedCountryHelpDocument',
     'Publish-ApprovedCountryHelpDocument',
     'Send-CountryHelpEmail',
+    'Get-CountryHelpSmtpUrl',
+    'New-CountryHelpMailText',
     'Test-ApprovedCountryHelpDocument',
     'Test-VerifiedCountryHelpRecords',
     'Write-AtomicText'
