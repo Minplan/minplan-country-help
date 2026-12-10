@@ -53,12 +53,12 @@ jobs:
       COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
       MINPLAN_COUNTRY_HELP_CATALOG_URL: ${{ vars.MINPLAN_COUNTRY_HELP_CATALOG_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Roll back to an earlier revision
         if: inputs.rollback_revision != ''
@@ -110,14 +110,14 @@ jobs:
 
       - name: Upload the Pages artifact
         if: inputs.dry_run != true
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/country-help-pages
 
       - name: Deploy to GitHub Pages
         if: inputs.dry_run != true
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Verify the public catalog
         if: inputs.dry_run != true

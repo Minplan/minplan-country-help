@@ -36,7 +36,7 @@ jobs:
       COUNTRY_HELP_ALERT_EMAIL: ${{ secrets.COUNTRY_HELP_ALERT_EMAIL }}
       MINPLAN_COUNTRY_HELP_CATALOG_URL: ${{ vars.MINPLAN_COUNTRY_HELP_CATALOG_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch the sources and build a candidate
         id: refresh

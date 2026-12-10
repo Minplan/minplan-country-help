@@ -383,6 +383,23 @@ try {
     finally {
         foreach ($name in $saved.Keys) { [Environment]::SetEnvironmentVariable($name, $saved[$name]) }
     }
+
+    # Every command country-help.ps1 calls must be defined in the script, exported
+    # by the module or built in. A private module function fails only when the
+    # line runs, as the daily monitor did on 2026-12-10.
+    $scriptTokens = $null
+    $scriptErrors = $null
+    $scriptAst = [System.Management.Automation.Language.Parser]::ParseFile(
+        (Join-Path $PSScriptRoot 'country-help.ps1'), [ref]$scriptTokens, [ref]$scriptErrors)
+    Assert-True (@($scriptErrors).Count -eq 0) 'country-help.ps1 has syntax errors.'
+    $scriptFunctions = @($scriptAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true) |
+        ForEach-Object { $_.Name })
+    $unknownCommands = @($scriptAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] }, $true) |
+        ForEach-Object { $_.GetCommandName() } |
+        Where-Object { $_ -match '^[A-Za-z]+-[A-Za-z0-9-]+$' -and $scriptFunctions -notcontains $_ -and -not (Get-Command $_ -ErrorAction SilentlyContinue) } |
+        Sort-Object -Unique)
+    Assert-True ($unknownCommands.Count -eq 0) "country-help.ps1 calls commands that are neither defined in it nor exported by the module: $($unknownCommands -join ', ')"
+    Write-Output 'PASS: country-help.ps1 calls only its own functions, the module''s exported functions and built-in commands.'
 }
 finally {
     Remove-Item -LiteralPath $directory -Recurse -Force

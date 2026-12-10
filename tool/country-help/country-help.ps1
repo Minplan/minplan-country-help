@@ -232,7 +232,7 @@ function Invoke-Monitor {
         }
         $failure = Get-MonthlyWorkflowFailure `
             -WorkflowRuns $runs `
-            -WorkflowCreatedAt ([datetime](Get-PropertyValue $workflow 'created_at'))
+            -WorkflowCreatedAt ([datetime](Get-PropertyValueSafe $workflow 'created_at'))
     }
     catch {
         $failure = "The monitoring process could not read the monthly workflow status: $($_.Exception.Message)"
