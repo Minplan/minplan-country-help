@@ -400,6 +400,33 @@ try {
         Sort-Object -Unique)
     Assert-True ($unknownCommands.Count -eq 0) "country-help.ps1 calls commands that are neither defined in it nor exported by the module: $($unknownCommands -join ', ')"
     Write-Output 'PASS: country-help.ps1 calls only its own functions, the module''s exported functions and built-in commands.'
+
+    # A malformed address names the secret, never its value; no mail is sent.
+    $mailNames = @('COUNTRY_HELP_SMTP_HOST', 'COUNTRY_HELP_SMTP_PORT', 'COUNTRY_HELP_SMTP_USER',
+        'COUNTRY_HELP_SMTP_PASSWORD', 'COUNTRY_HELP_SMTP_FROM', 'COUNTRY_HELP_ALERT_EMAIL')
+    $savedMail = @{}
+    foreach ($name in $mailNames) { $savedMail[$name] = [Environment]::GetEnvironmentVariable($name) }
+    try {
+        $env:COUNTRY_HELP_SMTP_HOST = 'smtp.example.invalid'
+        $env:COUNTRY_HELP_SMTP_PORT = '587'
+        $env:COUNTRY_HELP_SMTP_USER = 'sender@example.invalid'
+        $env:COUNTRY_HELP_SMTP_PASSWORD = 'unused'
+        $env:COUNTRY_HELP_SMTP_FROM = "sender@example.invalid`n"
+        $env:COUNTRY_HELP_ALERT_EMAIL = 'secret-value-not-an-address'
+        $mailError = $null
+        try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $mailError = $_.Exception.Message }
+        Assert-True ($mailError -eq 'The COUNTRY_HELP_ALERT_EMAIL secret is not a valid e-mail address.') "A bad recipient was not named (got: $mailError)."
+        Assert-True ($mailError -notlike '*secret-value*') 'The error message revealed the secret value.'
+        $env:COUNTRY_HELP_ALERT_EMAIL = 'recipient@example.invalid'
+        $env:COUNTRY_HELP_SMTP_PORT = 'x'
+        $mailError = $null
+        try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $mailError = $_.Exception.Message }
+        Assert-True ($mailError -eq 'The COUNTRY_HELP_SMTP_PORT secret is not a number.') "A trailing line break in the sender was not trimmed, or a bad port was not named (got: $mailError)."
+        Write-Output 'PASS: e-mail secrets are trimmed, and a malformed one is named without its value.'
+    }
+    finally {
+        foreach ($name in $mailNames) { [Environment]::SetEnvironmentVariable($name, $savedMail[$name]) }
+    }
 }
 finally {
     Remove-Item -LiteralPath $directory -Recurse -Force

@@ -690,21 +690,37 @@ function Send-CountryHelpEmail {
         }
     }
 
+    # Values pasted into GitHub secrets can carry spaces or a line break.
+    # A bad address names the secret, never its value.
+    $addresses = @{}
+    foreach ($name in @('COUNTRY_HELP_SMTP_FROM', 'COUNTRY_HELP_ALERT_EMAIL')) {
+        $value = [Environment]::GetEnvironmentVariable($name).Trim()
+        try {
+            $addresses[$name] = [System.Net.Mail.MailAddress]::new($value)
+        }
+        catch {
+            throw "The $name secret is not a valid e-mail address."
+        }
+    }
+    $port = 0
+    if (-not [int]::TryParse($env:COUNTRY_HELP_SMTP_PORT.Trim(), [ref]$port)) {
+        throw 'The COUNTRY_HELP_SMTP_PORT secret is not a number.'
+    }
+
     $message = [System.Net.Mail.MailMessage]::new(
-        $env:COUNTRY_HELP_SMTP_FROM,
-        $env:COUNTRY_HELP_ALERT_EMAIL,
-        $Subject,
-        $Body
+        $addresses['COUNTRY_HELP_SMTP_FROM'],
+        $addresses['COUNTRY_HELP_ALERT_EMAIL']
     )
-    $client = [System.Net.Mail.SmtpClient]::new(
-        $env:COUNTRY_HELP_SMTP_HOST,
-        [int]$env:COUNTRY_HELP_SMTP_PORT
-    )
+    $message.Subject = $Subject
+    $message.Body = $Body
+    $message.BodyEncoding = [System.Text.Encoding]::UTF8
+    $message.SubjectEncoding = [System.Text.Encoding]::UTF8
+    $client = [System.Net.Mail.SmtpClient]::new($env:COUNTRY_HELP_SMTP_HOST.Trim(), $port)
     try {
         $client.EnableSsl = $true
         $client.Credentials = [System.Net.NetworkCredential]::new(
-            $env:COUNTRY_HELP_SMTP_USER,
-            $env:COUNTRY_HELP_SMTP_PASSWORD
+            $env:COUNTRY_HELP_SMTP_USER.Trim(),
+            $env:COUNTRY_HELP_SMTP_PASSWORD.Trim()
         )
         $client.Send($message)
     }
