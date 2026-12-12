@@ -122,6 +122,18 @@
           "source_url": "https://barnabati.fo/",
           "control_source_url": "https://116111.org/",
           "note": "Hours not stated on the sources."
+        },
+        {
+          "record_id": "verified-FO-psykiatriski-depilin",
+          "full_name": "Psykiatriski depilin (telefontíð mán–frí 10–12 og 13–15, mik. bert 14–15)",
+          "phone": "304740",
+          "website": "https://www.sjukrahus.fo/deildir-og-ambulatoriir/deildir-og-ambulatoriir-a-z/psykiatriski-depilin",
+          "audience": "adults",
+          "service_type": "psychiatry",
+          "hours": "Mánadag til fríggjadag kl. 10.00-12.00 og 13.00-15.00 (tó mikudag 14.00-15.00)",
+          "source_url": "https://www.sjukrahus.fo/deildir-og-ambulatoriir/deildir-og-ambulatoriir-a-z/psykiatriski-depilin",
+          "verified_on": "2026-12-12",
+          "note": "Phone line of the psychiatric department at Landssjúkrahúsið (the country's only hospital psychiatric unit), added for adults by Minplan's decision of 12 December 2026 because no adult crisis line was found on the official Faroese pages checked on 12 December 2026 (see not_found). Not a crisis line: weekday phone hours only, and treatment requires a referral from a GP or specialist. Children and young people have a separate unit (Børn og Ung Psykiatri). Outside phone hours: 112 or Læknavaktin 1870."
         }
       ]
     },
