@@ -91,6 +91,11 @@ emergency, call the local emergency number.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tool\country-help\Test-CountryHelpPipeline.ps1
 ```
 
+The same checks run on GitHub (`.github/workflows/country-help-tests.yml`)
+under pwsh and Windows PowerShell 5.1 when the tools change, and on demand.
+They pass with Windows' UTF-8 setting (code page 65001) too: curl's
+config goes to standard input without a BOM.
+
 ## Licences
 
 - Scripts, tests and workflows: MIT, see `LICENSE`.
