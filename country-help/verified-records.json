@@ -127,7 +127,19 @@
     },
     "GL": {
       "country_name": "Greenland",
-      "emergency_numbers": [],
+      "emergency_numbers": [
+        {
+          "record_id": "verified-GL-112",
+          "full_name": "Alarm",
+          "phone": "112",
+          "audience": "all",
+          "service_type": "emergency",
+          "hours": "døgnet rundt (day and night)",
+          "source_url": "https://naalakkersuisut.gl/-/media/nyheder/2026/01/komprimeret---forberedt-p-kriser---dk.pdf#page=11",
+          "verified_on": "2026-12-12",
+          "note": "Naalakkersuisut, Forberedt på kriser (January 2026), page 11: call 112 for ambulance, police or fire service; staffed around the clock by Tusass with Aasiaat Radio."
+        }
+      ],
       "helplines": [
         {
           "record_id": "verified-GL-tusaannga",
@@ -147,7 +159,6 @@
   },
   "not_found": [
     "FO: no adult crisis line could be verified (livsvon.fo does not resolve, sinnisbati.fo has a certificate error, Landslæknin lists none).",
-    "GL: the general emergency number is not stated on politi.gl (it shows the Nuuk police number 701448 as Alarm); no emergency number is published until verified.",
     "GL: no separate children's helpline (116 111) found; Tusaannga also serves children and young people (MIO)."
   ]
 }
