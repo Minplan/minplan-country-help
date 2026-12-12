@@ -159,6 +159,7 @@
   },
   "not_found": [
     "FO: no adult crisis line could be verified (livsvon.fo does not resolve, sinnisbati.fo has a certificate error, Landslæknin lists none).",
+    "FO (re-checked 2026-12-12): no official Faroese page names an adult crisis line. Read: landslaeknin.stps.dk (Landslæknin), sjukrahus.fo incl. Psykiatriski depilin (112, Læknavaktin 1870, psychiatry booking line 304740 on weekdays, referral needed), homr.fo Sálarlig heilsa and Heilsupolitikkur 2026-2035, heilsustyrid.fo Sálarlig heilsa. None mentions Livslinien (+45 70 201 201). pub.norden.org (TemaNord 2024:509, appendix 4) refused automated reading (HTTP 403).",
     "GL: no separate children's helpline (116 111) found; Tusaannga also serves children and young people (MIO)."
   ]
 }

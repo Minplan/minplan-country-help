@@ -451,6 +451,25 @@ try {
         Assert-True ($mailError -like 'The e-mail could not be sent (curl exit *') "A failed delivery was not reported (got: $mailError)."
         Assert-True ($mailError -notlike '*not-shown*') 'The error message revealed the password.'
         Assert-True ($mailError -like '*curl: (6)*') "curl's error line is missing (got: $mailError)."
+        # Regression (12.12.2026): with Windows' UTF-8 setting the console's
+        # input encoding writes a BOM, which Windows PowerShell 5.1 put in
+        # front of curl's config ('<BOM>user' is unknown). Force that console
+        # encoding where possible; curl must still get a clean config, and the
+        # console encoding must be restored afterwards.
+        $consoleBefore = $null
+        try { $consoleBefore = [Console]::InputEncoding; [Console]::InputEncoding = [System.Text.UTF8Encoding]::new($true) } catch { $consoleBefore = $null }
+        if ($null -ne $consoleBefore) {
+            try {
+                $bomError = $null
+                try { Send-CountryHelpEmail -Subject 'x' -Body 'x' } catch { $bomError = $_.Exception.Message }
+                Assert-True ($bomError -notlike '*config file option*') "curl received a BOM before its config (got: $bomError)."
+                Assert-True ($bomError -like '*curl: (6)*') "curl's error line is missing with a BOM console encoding (got: $bomError)."
+                Assert-True ([Console]::InputEncoding.GetPreamble().Length -gt 0) 'The console input encoding was not restored.'
+            }
+            finally {
+                try { [Console]::InputEncoding = $consoleBefore } catch { }
+            }
+        }
         $m = Get-Module CountryHelpPipeline
         $failure = & $m { Get-CurlFailureText -VerboseText "* Connected`r`n> AUTH PLAIN c2VjcmV0`r`n< 250-AUTH PLAIN LOGIN`r`n< 535 Incorrect authentication data`r`n* Closing`r`ncurl: (67) Login denied" }
         Assert-True ($failure -eq '< 535 Incorrect authentication data | curl: (67) Login denied') "The server's refusal is not reported as expected (got: $failure)."

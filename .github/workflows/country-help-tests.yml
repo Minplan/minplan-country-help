@@ -1,0 +1,38 @@
+name: Minplan country-help tests
+
+# Runs the local checks (tool/country-help/Test-CountryHelpPipeline.ps1) on
+# GitHub under both PowerShell editions: pwsh, which the other workflows use,
+# and Windows PowerShell 5.1, which a Windows PC runs by default. Read-only:
+# nothing is published, no e-mail is sent and no issue is opened.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tool/country-help/**'
+      - '.github/workflows/country-help-tests.yml'
+  pull_request:
+    paths:
+      - 'tool/country-help/**'
+      - 'country-help/verified-records.json'
+      - '.github/workflows/country-help-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Local checks (${{ matrix.shell }})
+        run: ./tool/country-help/Test-CountryHelpPipeline.ps1

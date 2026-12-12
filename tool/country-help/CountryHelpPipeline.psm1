@@ -737,7 +737,36 @@ function Send-CountryHelpEmail {
         $start.RedirectStandardInput = $true
         $start.RedirectStandardOutput = $true
         $start.RedirectStandardError = $true
-        $process = [System.Diagnostics.Process]::Start($start)
+        # Standard input must start with the config itself. Windows PowerShell
+        # 5.1 (.NET Framework) opens it with the console's input encoding,
+        # which with Windows' UTF-8 setting (code page 65001) writes a BOM
+        # first; curl then rejects '<BOM>user'. pwsh can set the encoding on
+        # the start info; Windows PowerShell gets a BOM-less console encoding
+        # for the moment the process starts.
+        $noBom = [System.Text.UTF8Encoding]::new($false)
+        $savedInputEncoding = $null
+        if ($null -ne $start.PSObject.Properties['StandardInputEncoding']) {
+            $start.StandardInputEncoding = $noBom
+        }
+        else {
+            try {
+                if ([Console]::InputEncoding.GetPreamble().Length -gt 0) {
+                    $savedInputEncoding = [Console]::InputEncoding
+                    [Console]::InputEncoding = $noBom
+                }
+            }
+            catch {
+                $savedInputEncoding = $null
+            }
+        }
+        try {
+            $process = [System.Diagnostics.Process]::Start($start)
+        }
+        finally {
+            if ($null -ne $savedInputEncoding -and [Console]::InputEncoding -ne $savedInputEncoding) {
+                try { [Console]::InputEncoding = $savedInputEncoding } catch { }
+            }
+        }
         try {
             $bytes = [System.Text.UTF8Encoding]::new($false).GetBytes($config + "`n")
             $process.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
