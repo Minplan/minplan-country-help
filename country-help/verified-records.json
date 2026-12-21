@@ -167,6 +167,43 @@
           "note": "Confirmed by Paarisa (Greenland public health) and MIO; Tusaannga's own site returned 403. Children and young people can reach an adult advisor free (MIO)."
         }
       ]
+    },
+    "NO": {
+      "country_name": "Norway",
+      "emergency_numbers": [],
+      "helplines": [
+        {
+          "record_id": "verified-NO-kirkens-sos",
+          "full_name": "Kirkens SOS",
+          "phone": "22 40 00 40",
+          "website": "https://www.kirkens-sos.no/",
+          "chat_address": "https://www.soschat.no/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "Hver dag, hele døgnet",
+          "source_url": "https://www.kirkens-sos.no/",
+          "verified_on": "2026-12-21",
+          "note": "Kirkens SOS: crisis service on phone and online, open around the clock, staffed by volunteers. Also SOS-melding (written message, https://www.kirkens-sos.no/melding) and SOS-chat. No age limit or cost is stated on the home page."
+        }
+      ]
+    },
+    "FR": {
+      "country_name": "France",
+      "emergency_numbers": [
+        {
+          "record_id": "verified-FR-samu-15",
+          "full_name": "SAMU – Urgence médicale",
+          "phone": "15",
+          "audience": "all",
+          "service_type": "emergency",
+          "hours": "24 heures sur 24 et 7 jours sur 7",
+          "free": true,
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+          "verified_on": "2026-12-21",
+          "note": "Service-Public (verified 3 December 2026): \"Urgence médicale : le 15 (Samu)\"; calls are free; \"Dans tous les cas, vous pouvez aussi composer le 112.\" Added after the published 112, which stays the first emergency number (the app's emergency button). Suicide prevention stays 31 14 (helpline)."
+        }
+      ],
+      "helplines": []
     }
   },
   "not_found": [
