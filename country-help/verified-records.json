@@ -7,14 +7,6 @@
     "JP": {
       "country_name": "Japan",
       "emergency_numbers": [],
-      "local_names": [
-        {
-          "phone": "119",
-          "full_name": "消防・救急",
-          "source_url": "https://www.fdma.go.jp/publication/materials/post11.html",
-          "verified_on": "2026-12-22"
-        }
-      ],
       "helplines": [
         {
           "record_id": "verified-JP-inochi-sos",
