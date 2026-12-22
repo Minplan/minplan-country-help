@@ -239,6 +239,18 @@ function Test-VerifiedCountryHelpRecords {
                 $ids[$id] = $true
             }
         }
+        # Optional local names: the official name in the country's language for a
+        # number that is already published (for example Japan's 119).
+        # Get-PropertyValue returns a list as one object: assign first.
+        $localNames = Get-PropertyValue $country 'local_names'
+        foreach ($local in @($localNames)) {
+            if ($null -eq $local) { continue }
+            if ([string]::IsNullOrWhiteSpace([string](Get-PropertyValue $local 'full_name')) -or
+                [string]::IsNullOrWhiteSpace((ConvertTo-NormalizedPhone ([string](Get-PropertyValue $local 'phone')))) -or
+                [string](Get-PropertyValue $local 'source_url') -notmatch '^https://') {
+                throw "The verified country-help records have an incomplete local name for $code."
+            }
+        }
     }
 }
 
@@ -247,6 +259,8 @@ function Test-VerifiedCountryHelpRecords {
 # earlier verified records are replaced by its current content. A verified
 # record never replaces or removes a record agreed by the two automatic
 # sources, and is skipped when the country already has the same number.
+# A country's optional local_names give the official local-language name of a
+# number that is already published; only that record's name changes.
 function Add-VerifiedCountryHelpRecords {
     param(
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][System.Collections.Specialized.OrderedDictionary]$Countries,
@@ -279,6 +293,26 @@ function Add-VerifiedCountryHelpRecords {
                     continue
                 }
                 $kept.Add($item)
+            }
+            # A local name verified on an official page renames the published record with
+            # the same number. Only the name changes; number and sources stay as approved.
+            $localNames = Get-PropertyValue $addition 'local_names'
+            foreach ($local in @($localNames)) {
+                if ($null -eq $local) { continue }
+                $localPhone = ConvertTo-NormalizedPhone ([string](Get-PropertyValue $local 'phone'))
+                $localName = [string](Get-PropertyValue $local 'full_name')
+                for ($i = 0; $i -lt $kept.Count; $i++) {
+                    $item = $kept[$i]
+                    if ((ConvertTo-NormalizedPhone ([string](Get-PropertyValue $item 'phone'))) -ne $localPhone) { continue }
+                    if ([string](Get-PropertyValue $item 'full_name') -ceq $localName) { continue }
+                    $renamed = [ordered]@{}
+                    foreach ($property in (Get-PropertyNames $item)) {
+                        $renamed[$property] = Get-PropertyValue $item $property
+                    }
+                    $renamed['full_name'] = $localName
+                    $kept[$i] = [pscustomobject]$renamed
+                    $Diagnostics.Add("$code $kind $(Get-PropertyValue $item 'record_id') shown with its local name from the verified records.")
+                }
             }
             $lists[$kind] = $kept.ToArray()
         }

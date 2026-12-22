@@ -269,6 +269,24 @@ try {
     Assert-True (@($withVerified.diagnostics | Where-Object { $_ -like '*verified-DK-same skipped*' }).Count -eq 1) 'A skipped verified record was not reported.'
     Write-Output 'PASS: verified records are added without replacing agreed records or duplicating numbers.'
 
+    # A local name renames only the published record with the same number.
+    $named = $verified | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+    $named.countries.DK | Add-Member -NotePropertyName local_names -NotePropertyValue @(
+        [pscustomobject]@{ phone = '1 1 2'; full_name = 'Alarmcentralen'; source_url = 'https://official.example.invalid/112' }
+    )
+    $withLocal = New-ApprovedCountryHelpDocument -HotlineIndex $hotline -ControlDataset $control -PreviousDocument $first -VerifiedRecords $named -GeneratedAt $generatedAt.AddDays(3)
+    Test-ApprovedCountryHelpDocument $withLocal
+    Assert-True ($withLocal.countries.DK.emergency_numbers[0].full_name -eq 'Alarmcentralen') 'The local name was not used for the published number.'
+    Assert-True ($withLocal.countries.DK.emergency_numbers[0].phone -eq '112' -and $withLocal.countries.DK.emergency_numbers[0].record_id -eq $withVerified.countries.DK.emergency_numbers[0].record_id) 'A local name changed the number or the record id.'
+    Assert-True ($withLocal.countries.DK.helplines[0].full_name -eq $withVerified.countries.DK.helplines[0].full_name) 'A local name renamed a record with another number.'
+    Assert-True (@($withLocal.diagnostics | Where-Object { $_ -like '*local name*' }).Count -eq 1) 'A local name was not reported.'
+    $badLocal = $named | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+    $badLocal.countries.DK.local_names[0].source_url = 'http://official.example.invalid/112'
+    Assert-Throws {
+        New-ApprovedCountryHelpDocument -HotlineIndex $hotline -ControlDataset $control -PreviousDocument $first -VerifiedRecords $badLocal
+    } 'A local name without an HTTPS source was accepted.'
+    Write-Output 'PASS: a local name renames only the published record with that number.'
+
     $verified.countries.DK.helplines = @($verified.countries.DK.helplines[0])
     $afterRemoval = New-ApprovedCountryHelpDocument -HotlineIndex $hotline -ControlDataset $control -PreviousDocument $withVerified -VerifiedRecords $verified -GeneratedAt $generatedAt.AddDays(4)
     Assert-True (@($afterRemoval.countries.DK.helplines | Where-Object { $_.record_id -eq 'verified-DK-kids' }).Count -eq 0) 'A verified record removed from the file stayed published.'

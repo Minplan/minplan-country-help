@@ -79,6 +79,10 @@ and staged.
    Each record states its audience (`all`, `adults` or
    `children_young_people`) and the date it was verified; re-check before
    `next_review`.
+   A country may also list `local_names`: the official name in the
+   country's language for a number that is already published (for example
+   Japan's 119, `消防・救急`), each with an HTTPS `source_url`. Only that
+   record's name changes; its number, record id and sources stay as approved.
 3. **Human approval.** Every change from steps 1 and 2 is published only
    after the pull request is approved.
 
