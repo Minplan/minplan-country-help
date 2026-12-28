@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": "20261212T132802Z-88d05c3da2c9",
-  "generated_at": "2026-12-12T13:28:02Z",
+  "revision": "20261222T120110Z-281a2b9914fd",
+  "generated_at": "2026-12-22T12:01:10Z",
   "sources": {
     "hotline_helper": "https://agus-pleso.github.io/Hotline_Helper/api/v1/index.json",
     "emergency_and_helplines_api": "https://raw.githubusercontent.com/fernando-195/emergency-and-helplines-api/main/data/all.json",
@@ -443,6 +443,18 @@
           "service_type": "emergency",
           "source_url": "https://3114.fr/",
           "control_source_url": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+        },
+        {
+          "record_id": "verified-FR-samu-15",
+          "full_name": "SAMU – Urgence médicale",
+          "phone": "15",
+          "audience": "all",
+          "service_type": "emergency",
+          "hours": "24 heures sur 24 et 7 jours sur 7",
+          "free": true,
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+          "verified_on": "2026-12-21",
+          "note": "Service-Public (verified 3 December 2026): \"Urgence médicale : le 15 (Samu)\"; calls are free; \"Dans tous les cas, vous pouvez aussi composer le 112.\" Added after the published 112, which stays the first emergency number (the app's emergency button). Suicide prevention stays 31 14 (helpline)."
         }
       ],
       "helplines": [
@@ -1033,6 +1045,19 @@
           "service_type": "crisis",
           "source_url": "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/",
           "control_source_url": "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+        },
+        {
+          "record_id": "verified-NO-kirkens-sos",
+          "full_name": "Kirkens SOS",
+          "phone": "22 40 00 40",
+          "website": "https://www.kirkens-sos.no/",
+          "chat_address": "https://www.soschat.no/",
+          "audience": "all",
+          "service_type": "crisis",
+          "hours": "Hver dag, hele døgnet",
+          "source_url": "https://www.kirkens-sos.no/",
+          "verified_on": "2026-12-21",
+          "note": "Kirkens SOS: crisis service on phone and online, open around the clock, staffed by volunteers. Also SOS-melding (written message, https://www.kirkens-sos.no/melding) and SOS-chat. No age limit or cost is stated on the home page."
         }
       ]
     },
