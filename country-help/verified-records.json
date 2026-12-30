@@ -203,7 +203,12 @@
           "note": "Service-Public (verified 3 December 2026): \"Urgence médicale : le 15 (Samu)\"; calls are free; \"Dans tous les cas, vous pouvez aussi composer le 112.\" Added after the published 112, which stays the first emergency number (the app's emergency button). Suicide prevention stays 31 14 (helpline)."
         }
       ],
-      "helplines": []
+      "helplines": [],
+      "main_emergency_number": {
+        "phone": "112",
+        "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+        "note": "The app's emergency button uses 112, not SAMU 15 (approved by Jette 30.12.2026)."
+      }
     },
     "PK": {
       "country_name": "Pakistan",

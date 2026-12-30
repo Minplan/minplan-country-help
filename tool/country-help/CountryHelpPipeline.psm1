@@ -251,6 +251,14 @@ function Test-VerifiedCountryHelpRecords {
                 throw "The verified country-help records have an incomplete local name for $code."
             }
         }
+        # Optional: which published number the app's emergency button uses in a
+        # country with several (for example France's 112 beside SAMU 15).
+        $main = Get-PropertyValue $country 'main_emergency_number'
+        if ($null -ne $main -and
+            ([string]::IsNullOrWhiteSpace((ConvertTo-NormalizedPhone ([string](Get-PropertyValue $main 'phone')))) -or
+             [string](Get-PropertyValue $main 'source_url') -notmatch '^https://')) {
+            throw "The verified country-help records have an incomplete main emergency number for $code."
+        }
     }
 }
 
@@ -312,6 +320,28 @@ function Add-VerifiedCountryHelpRecords {
                     $renamed['full_name'] = $localName
                     $kept[$i] = [pscustomobject]$renamed
                     $Diagnostics.Add("$code $kind $(Get-PropertyValue $item 'record_id') shown with its local name from the verified records.")
+                }
+            }
+            # The app's emergency button takes the number with service type police,
+            # or a country's only number. Only the service type changes here.
+            $main = if ($kind -eq 'emergency_numbers') { Get-PropertyValue $addition 'main_emergency_number' } else { $null }
+            if ($null -ne $main) {
+                $mainPhone = ConvertTo-NormalizedPhone ([string](Get-PropertyValue $main 'phone'))
+                $found = $false
+                for ($i = 0; $i -lt $kept.Count; $i++) {
+                    $item = $kept[$i]
+                    if ((ConvertTo-NormalizedPhone ([string](Get-PropertyValue $item 'phone'))) -ne $mainPhone) { continue }
+                    $found = $true
+                    $marked = [ordered]@{}
+                    foreach ($property in (Get-PropertyNames $item)) {
+                        $marked[$property] = Get-PropertyValue $item $property
+                    }
+                    $marked['service_type'] = 'police'
+                    $kept[$i] = [pscustomobject]$marked
+                    break
+                }
+                if (-not $found) {
+                    $Diagnostics.Add("$code main emergency number from the verified records is not published.")
                 }
             }
             $lists[$kind] = $kept.ToArray()

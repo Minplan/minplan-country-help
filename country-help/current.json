@@ -1,7 +1,7 @@
 {
     "schema_version":  1,
-    "revision":  "20261230T214829Z-79c9bb73f5f5",
-    "generated_at":  "2026-12-30T21:48:29Z",
+    "revision":  "20261230T220222Z-e9b347d0bb19",
+    "generated_at":  "2026-12-30T22:02:22Z",
     "sources":  {
                     "hotline_helper":  "https://agus-pleso.github.io/Hotline_Helper/api/v1/index.json",
                     "emergency_and_helplines_api":  "https://raw.githubusercontent.com/fernando-195/emergency-and-helplines-api/main/data/all.json",
@@ -450,7 +450,7 @@
                                                                "record_id":  "emergency-FR-112",
                                                                "full_name":  "European Emergency Number",
                                                                "phone":  "112",
-                                                               "service_type":  "emergency",
+                                                               "service_type":  "police",
                                                                "source_url":  "https://3114.fr/",
                                                                "control_source_url":  "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
                                                            },
@@ -1767,7 +1767,7 @@
                         "PF crisis line did not agree; no value published.",
                         "PG emergency number did not agree; no value published.",
                         "PG crisis line did not agree; no value published.",
-                        "PK emergency number did not agree; no value published.",
+                        "PK emergency number did not agree; previous value retained.",
                         "PK crisis line did not agree; no value published.",
                         "PM emergency number did not agree; no value published.",
                         "PM crisis line did not agree; no value published.",
@@ -1789,8 +1789,8 @@
                         "RS crisis line did not agree; no value published.",
                         "RU emergency number did not agree; no value published.",
                         "RU crisis line did not agree; no value published.",
-                        "RW emergency number did not agree; no value published.",
-                        "RW crisis line did not agree; no value published.",
+                        "RW emergency number did not agree; previous value retained.",
+                        "RW crisis line did not agree; previous value retained.",
                         "SA emergency number did not agree; no value published.",
                         "SA crisis line did not agree; no value published.",
                         "SB emergency number did not agree; no value published.",

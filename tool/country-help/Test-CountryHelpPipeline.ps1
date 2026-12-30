@@ -287,6 +287,21 @@ try {
     } 'A local name without an HTTPS source was accepted.'
     Write-Output 'PASS: a local name renames only the published record with that number.'
 
+    # The main emergency number changes only the service type of that record.
+    $withMainRecords = $verified | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $withMainRecords.countries.DK | Add-Member -NotePropertyName main_emergency_number -NotePropertyValue ([pscustomobject]@{
+            phone = '112'; source_url = 'https://official.example.invalid/112'
+        })
+    $withMain = New-ApprovedCountryHelpDocument $hotline $control $null $withMainRecords
+    Assert-True ($withMain.countries.DK.emergency_numbers[0].service_type -eq 'police') 'The main emergency number was not marked.'
+    Assert-True ($withMain.countries.DK.emergency_numbers[0].phone -eq '112' -and $withMain.countries.DK.emergency_numbers[0].record_id -eq $withVerified.countries.DK.emergency_numbers[0].record_id) 'The main emergency number changed another field.'
+    Assert-True (($withMain.countries.DK.helplines | ConvertTo-Json -Depth 20) -eq ($withVerified.countries.DK.helplines | ConvertTo-Json -Depth 20)) 'The main emergency number changed a helpline.'
+    $withMainRecords.countries.DK.main_emergency_number.source_url = ''
+    $refused = $false
+    try { $null = New-ApprovedCountryHelpDocument $hotline $control $null $withMainRecords } catch { $refused = $true }
+    Assert-True $refused 'A main emergency number without a source was accepted.'
+    Write-Output 'PASS: the main emergency number changes only the service type.'
+
     $verified.countries.DK.helplines = @($verified.countries.DK.helplines[0])
     $afterRemoval = New-ApprovedCountryHelpDocument -HotlineIndex $hotline -ControlDataset $control -PreviousDocument $withVerified -VerifiedRecords $verified -GeneratedAt $generatedAt.AddDays(4)
     Assert-True (@($afterRemoval.countries.DK.helplines | Where-Object { $_.record_id -eq 'verified-DK-kids' }).Count -eq 0) 'A verified record removed from the file stayed published.'
