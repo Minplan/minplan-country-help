@@ -204,11 +204,71 @@
         }
       ],
       "helplines": []
+    },
+    "PK": {
+      "country_name": "Pakistan",
+      "emergency_numbers": [
+        {
+          "record_id": "verified-PK-police-15",
+          "full_name": "Police",
+          "phone": "15",
+          "audience": "all",
+          "service_type": "police",
+          "source_url": "https://www.gov.uk/foreign-travel-advice/pakistan/getting-help",
+          "control_source_url": "https://travel.gc.ca/destinations/pakistan",
+          "verified_on": "2026-12-30",
+          "note": "Stated by the British and Canadian governments; the Islamabad police page (https://islamabadpolice.gov.pk/r15.php) could not be read. Service type police: the app's emergency button uses it."
+        },
+        {
+          "record_id": "verified-PK-rescue-1122",
+          "full_name": "Rescue 1122",
+          "phone": "1122",
+          "audience": "all",
+          "service_type": "ambulance",
+          "source_url": "https://rescue.gov.pk/",
+          "control_source_url": "https://www.gov.uk/foreign-travel-advice/pakistan/getting-help",
+          "verified_on": "2026-12-30",
+          "note": "Ambulance, rescue and fire."
+        }
+      ],
+      "helplines": []
+    },
+    "RW": {
+      "country_name": "Rwanda",
+      "emergency_numbers": [
+        {
+          "record_id": "verified-RW-112",
+          "full_name": "Emergency",
+          "phone": "112",
+          "audience": "all",
+          "service_type": "emergency",
+          "free": true,
+          "source_url": "https://www.gov.rw/emergency",
+          "control_source_url": "https://www.police.gov.rw/",
+          "verified_on": "2026-12-30"
+        }
+      ],
+      "helplines": [
+        {
+          "record_id": "verified-RW-rbc-114",
+          "full_name": "Rwanda Biomedical Centre (RBC)",
+          "phone": "114",
+          "website": "https://rbc.gov.rw/",
+          "audience": "all",
+          "service_type": "health",
+          "free": true,
+          "source_url": "https://rbc.gov.rw/index.php?id=631",
+          "control_source_url": "https://www.gov.rw/emergency",
+          "verified_on": "2026-12-30",
+          "note": "The health authority's toll-free line, given on its mental health page for emergencies. Not a dedicated suicide prevention line."
+        }
+      ]
     }
   },
   "not_found": [
     "FO: no adult crisis line could be verified (livsvon.fo does not resolve, sinnisbati.fo has a certificate error, Landslæknin lists none).",
     "FO (re-checked 2026-12-12): no official Faroese page names an adult crisis line. Read: landslaeknin.stps.dk (Landslæknin), sjukrahus.fo incl. Psykiatriski depilin (112, Læknavaktin 1870, psychiatry booking line 304740 on weekdays, referral needed), homr.fo Sálarlig heilsa and Heilsupolitikkur 2026-2035, heilsustyrid.fo Sálarlig heilsa. None mentions Livslinien (+45 70 201 201). pub.norden.org (TemaNord 2024:509, appendix 4) refused automated reading (HTTP 403).",
-    "GL: no separate children's helpline (116 111) found; Tusaannga also serves children and young people (MIO)."
+    "GL: no separate children's helpline (116 111) found; Tusaannga also serves children and young people (MIO).",
+    "PK: no crisis line could be verified (1166 is known only from press reports of 2023)."
   ]
 }
