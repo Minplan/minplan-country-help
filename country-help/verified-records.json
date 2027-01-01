@@ -268,6 +268,20 @@
           "note": "The health authority's toll-free line, given on its mental health page for emergencies. Not a dedicated suicide prevention line."
         }
       ]
+    },
+    "ID": {
+      "country_name": "Indonesia",
+      "emergency_numbers": [],
+      "helplines": [],
+      "local_names": [
+        {
+          "phone": "119",
+          "full_name": "Healing119.id – hubungi 119 ext. 8",
+          "source_url": "https://www.healing119.id/",
+          "verified_on": "2027-01-01",
+          "note": "Healing119.id (Ministry of Health) says \"Hubungi 119 ext. 8 untuk darurat bunuh diri\" (call 119, extension 8, for suicide emergencies). Calling 119 alone reaches the general health call centre, so the published record keeps 119 and its name tells the caller to press 8. Proposed with Jette's approval 1.1.2027."
+        }
+      ]
     }
   },
   "not_found": [
