@@ -1,7 +1,7 @@
 {
     "schema_version":  1,
-    "revision":  "20261230T220222Z-e9b347d0bb19",
-    "generated_at":  "2026-12-30T22:02:22Z",
+    "revision":  "20270101T161614Z-b29fc7a9becc",
+    "generated_at":  "2027-01-01T16:16:14Z",
     "sources":  {
                     "hotline_helper":  "https://agus-pleso.github.io/Hotline_Helper/api/v1/index.json",
                     "emergency_and_helplines_api":  "https://raw.githubusercontent.com/fernando-195/emergency-and-helplines-api/main/data/all.json",
@@ -652,7 +652,7 @@
                                  "helplines":  [
                                                    {
                                                        "record_id":  "helpline-ID-id-healing119",
-                                                       "full_name":  "Healing119.id (formerly SEJIWA / Sehat Jiwa)",
+                                                       "full_name":  "Healing119.id – hubungi 119 ext. 8",
                                                        "phone":  "119",
                                                        "email":  null,
                                                        "website":  "https://www.healing119.id/",
@@ -1877,6 +1877,7 @@
                         "ZA emergency number did not agree; no value published.",
                         "ZA crisis line did not agree; no value published.",
                         "ZM emergency number did not agree; no value published.",
-                        "ZM crisis line did not agree; no value published."
+                        "ZM crisis line did not agree; no value published.",
+                        "ID helplines helpline-ID-id-healing119 shown with its local name from the verified records."
                     ]
 }
